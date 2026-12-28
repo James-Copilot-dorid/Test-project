@@ -9,6 +9,7 @@ const languages = {
     plannerTitle: "Weekly feeding plan", plannerHint: "Choose a feeding time and day to see animals and food portions", morning: "Morning", afternoon: "Afternoon", feedingTime: "Feeding time", addAnimal: "Add animal",
     daysOfWeek: "Days of the week", animals: "animals", animal: "animal", dailyLimit: "Daily limit", dailyLimitSummary: "Each animal has its own daily limit.", grams: "g",
     storageLabel: "Shared database:", syncLoading: "Connecting to shared feeding plan…", syncReady: "Live shared plan. Changes sync across devices.",
+    syncOffline: "The shared database is unavailable. Showing this device's saved plan.", syncOfflineEmpty: "The shared database is unavailable and no plan is saved here. Connect online to load it.",
     syncDemo: "Firebase is not configured. Add your project settings to enable shared data and admin access.",
     syncError: "Could not connect to the shared database. Check the Firebase setup and try again.",
     vetNote: "Consult the responsible veterinarian before changing animal portions.",
@@ -49,6 +50,7 @@ const languages = {
     plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "খাবারের সময় ও দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", morning: "সকাল", afternoon: "বিকাল", feedingTime: "খাবারের সময়", addAnimal: "প্রাণী যোগ করুন",
     daysOfWeek: "সপ্তাহের দিন", animals: "টি প্রাণী", animal: "টি প্রাণী", dailyLimit: "দৈনিক সীমা", dailyLimitSummary: "প্রতিটি প্রাণীর জন্য আলাদা দৈনিক সীমা নির্ধারিত।", grams: "গ্রাম",
     storageLabel: "শেয়ার করা ডেটাবেস:", syncLoading: "শেয়ার করা খাবারের তালিকার সাথে সংযোগ হচ্ছে…", syncReady: "লাইভ শেয়ার করা তালিকা। পরিবর্তন সব ডিভাইসে সিঙ্ক হবে।",
+    syncOffline: "শেয়ার করা ডেটাবেসে সংযোগ নেই। এই ডিভাইসে সেভ থাকা তালিকা দেখানো হচ্ছে।", syncOfflineEmpty: "শেয়ার করা ডেটাবেসে সংযোগ নেই এবং এই ডিভাইসে তালিকা সেভ করা নেই। লোড করতে ইন্টারনেটে যুক্ত হন।",
     syncDemo: "Firebase সেটআপ করা নেই। শেয়ার করা ডেটা ও অ্যাডমিন অ্যাক্সেস চালু করতে প্রজেক্ট সেটিংস যোগ করুন।",
     syncError: "শেয়ার করা ডেটাবেসে সংযোগ করা যায়নি। Firebase সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
     vetNote: "প্রাণীর খাবারের পরিমাণ পরিবর্তনের আগে দায়িত্বপ্রাপ্ত ভেটেরিনারিয়ানের পরামর্শ নিন।",
@@ -98,6 +100,7 @@ const languages = {
     plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر وقت الإطعام واليوم لعرض الحيوانات وكميات الطعام", morning: "الصباح", afternoon: "بعد الظهر", feedingTime: "وقت الإطعام", addAnimal: "إضافة حيوان",
     daysOfWeek: "أيام الأسبوع", animals: "حيوانات", animal: "حيوان", dailyLimit: "الحد اليومي", dailyLimitSummary: "لكل حيوان حد يومي خاص به.", grams: "غ",
     storageLabel: "قاعدة البيانات المشتركة:", syncLoading: "جارٍ الاتصال بخطة الإطعام المشتركة…", syncReady: "الخطة المشتركة مباشرة. تتم مزامنة التغييرات بين الأجهزة.",
+    syncOffline: "قاعدة البيانات المشتركة غير متاحة. يتم عرض الخطة المحفوظة على هذا الجهاز.", syncOfflineEmpty: "قاعدة البيانات المشتركة غير متاحة ولا توجد خطة محفوظة على هذا الجهاز. اتصل بالإنترنت لتحميلها.",
     syncDemo: "لم يتم إعداد Firebase. أضف إعدادات المشروع لتفعيل البيانات المشتركة ووصول المسؤول.",
     syncError: "تعذر الاتصال بقاعدة البيانات المشتركة. تحقق من إعداد Firebase وحاول مرة أخرى.",
     vetNote: "استشر الطبيب البيطري المسؤول قبل تغيير حصص الطعام للحيوانات.",
@@ -145,6 +148,7 @@ const languages = {
     plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए भोजन का समय और दिन चुनें", morning: "सुबह", afternoon: "दोपहर", feedingTime: "भोजन का समय", addAnimal: "पशु जोड़ें",
     daysOfWeek: "सप्ताह के दिन", animals: "पशु", animal: "पशु", dailyLimit: "दैनिक सीमा", dailyLimitSummary: "हर पशु की अपनी दैनिक सीमा है।", grams: "ग्रा",
     storageLabel: "साझा डेटाबेस:", syncLoading: "साझा भोजन योजना से जुड़ रहे हैं…", syncReady: "लाइव साझा योजना। बदलाव सभी डिवाइस पर सिंक होंगे।",
+    syncOffline: "साझा डेटाबेस उपलब्ध नहीं है। इस डिवाइस पर सहेजी गई योजना दिखाई जा रही है।", syncOfflineEmpty: "साझा डेटाबेस उपलब्ध नहीं है और इस डिवाइस पर कोई योजना सहेजी नहीं गई। इसे लोड करने के लिए इंटरनेट से जुड़ें।",
     syncDemo: "Firebase कॉन्फ़िगर नहीं है। साझा डेटा और एडमिन पहुँच के लिए प्रोजेक्ट सेटिंग जोड़ें।",
     syncError: "साझा डेटाबेस से कनेक्ट नहीं हो सका। Firebase सेटअप जाँचें और फिर प्रयास करें।",
     vetNote: "पशुओं की मात्रा बदलने से पहले जिम्मेदार पशु चिकित्सक से सलाह लें।",
@@ -233,26 +237,9 @@ const firebaseConfig = {
   appId: "1:463633206960:web:67afcce18f2dae266b7575",
   adminEmail: "jamesmr283@gmail.com"
 };
-const demoSchedule = [
-  { animals: [{ name: "Red Panda", limit: 800, items: [{ name: "আপেল", qty: 200, unit: "g" }, { name: "নাশপাতি", qty: 150, unit: "g" }, { name: "বাঁশপাতা", qty: 100, unit: "g" }] }] },
-  { animals: [{ name: "Capuchin", limit: 650, items: [{ name: "কলা", qty: 2, unit: "pcs" }, { name: "সেদ্ধ ডিম", qty: 1, unit: "pcs" }, { name: "মিষ্টি আলু", qty: 150, unit: "g" }] }] },
-  { animals: [{ name: "Meerkat", limit: 500, items: [{ name: "সেদ্ধ ডিম", qty: 2, unit: "pcs" }, { name: "গাজর", qty: 100, unit: "g" }, { name: "কুমড়ার বিচি", qty: 20, unit: "g" }] }] },
-  { animals: [{ name: "Macaw", limit: 400, items: [{ name: "পেঁপে", qty: 120, unit: "g" }, { name: "কাঠবাদাম", qty: 5, unit: "pcs" }, { name: "শাকপাতা", qty: 80, unit: "g" }] }] },
-  { animals: [{ name: "Tortoise", limit: 700, items: [{ name: "লেটুস পাতা", qty: 200, unit: "g" }, { name: "ক্যাকটাস", qty: 150, unit: "g" }, { name: "গাজর", qty: 100, unit: "g" }] }] },
-  { animals: [{ name: "Lemur", limit: 700, items: [{ name: "ডিম", qty: 5, unit: "pcs" }, { name: "বিটরুট", qty: 100, unit: "g" }, { name: "পাতা", qty: 100, unit: "g" }, { name: "আলু", qty: 100, unit: "g" }] }] },
-  { animals: [{ name: "Chimpanzee", limit: 1200, items: [{ name: "কলা", qty: 2, unit: "pcs" }, { name: "পেঁপে", qty: 200, unit: "g" }, { name: "পাতা", qty: 150, unit: "g" }, { name: "শসা", qty: 100, unit: "g" }] }] }
-];
 const clone = value => JSON.parse(JSON.stringify(value));
 const newId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-const makeSchedule = () => demoSchedule.map((day, dayIndex) => ({
-  id: `demo-day-${dayIndex}`,
-  animals: day.animals.map((animal, animalIndex) => ({
-    id: `demo-animal-${dayIndex}-${animalIndex}`,
-    name: animal.name,
-    limit: animal.limit,
-    items: animal.items.map((item, itemIndex) => ({ ...item, id: `demo-food-${dayIndex}-${animalIndex}-${itemIndex}` }))
-  }))
-}));
+const makeSchedule = () => Array.from({ length: 7 }, () => ({ id: newId(), animals: [] }));
 const makeSchedules = () => {
   const morning = makeSchedule();
   return { morning, afternoon: clone(morning) };
@@ -265,6 +252,27 @@ const isValidSchedules = value => isValidSchedule(value) ||
 const normalizeSchedules = value => isValidSchedule(value)
   ? { morning: value, afternoon: clone(value) }
   : { morning: value.morning, afternoon: value.afternoon };
+const scheduleCacheKey = "animal-feeding-shared-schedule-v1";
+function loadCachedSchedules() {
+  try {
+    const stored = localStorage.getItem(scheduleCacheKey);
+    if (!stored) return null;
+    const value = JSON.parse(stored);
+    return isValidSchedules(value) ? normalizeSchedules(value) : null;
+  } catch (error) {
+    console.error("Could not read the saved offline feeding plan:", error);
+    return null;
+  }
+}
+function cacheSchedules(value) {
+  try {
+    localStorage.setItem(scheduleCacheKey, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.error("Could not save the feeding plan for offline use:", error);
+    return false;
+  }
+}
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -276,7 +284,9 @@ try {
   console.error("Could not read the saved language preference:", error);
 }
 if (!languages[language]) language = "en";
-let schedules = makeSchedules();
+const cachedSchedules = loadCachedSchedules();
+let schedules = cachedSchedules || makeSchedules();
+let hasCachedSchedule = Boolean(cachedSchedules);
 let selectedMeal = "morning";
 let schedule = schedules[selectedMeal];
 let lastSyncedSchedule = clone(schedules);
@@ -287,6 +297,7 @@ let isAdmin = false;
 let isSaving = false;
 let hasSharedSchedule = false;
 let isCopyingWeekdayRoutines = false;
+let syncMessageKey = "syncDemo";
 let databaseReady = false;
 let scheduleRef = null;
 let databaseRootRef = null;
@@ -463,6 +474,7 @@ function showToast(message) {
 }
 
 function setSyncMessage(key, isError = false) {
+  syncMessageKey = key;
   const note = $("syncNote");
   note.classList.toggle("sync-status", true);
   note.classList.toggle("error", isError);
@@ -524,7 +536,7 @@ function setLanguage(nextLanguage) {
   $("closeLoginButton").setAttribute("aria-label", t("close"));
   passwordToggle.setAttribute("aria-label", t(passwordInput.type === "password" ? "showPassword" : "hidePassword"));
   updatePermissions();
-  setSyncMessage(databaseReady ? "syncReady" : "syncDemo", !databaseReady);
+  setSyncMessage(syncMessageKey, !["syncReady", "syncLoading"].includes(syncMessageKey));
   renderNotifications();
 }
 
@@ -777,6 +789,7 @@ async function saveSchedule(message, change) {
     });
     await cloudUpdate(databaseRootRef, updates);
     lastSyncedSchedule = clone(schedules);
+    hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
     render();
     showToast(message);
   } catch (error) {
@@ -865,6 +878,7 @@ async function copyMissingWeekdayRoutines() {
     schedule = schedules[selectedMeal];
     await cloudUpdate(databaseRootRef, updates);
     lastSyncedSchedule = clone(schedules);
+    hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
     render();
     showToast(missingSources.size
       ? t("weekdayRoutinesMissingSource")
@@ -1181,16 +1195,17 @@ async function connectFirebase() {
       }
       schedule = schedules[selectedMeal];
       lastSyncedSchedule = clone(schedules);
+      hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
       render();
       setSyncMessage("syncReady");
       void copyMissingWeekdayRoutines();
     }, error => {
       console.error("Could not read the shared feeding plan:", error);
-      setSyncMessage("syncError", true);
+      setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
     });
   } catch (error) {
     console.error("Could not initialize Firebase:", error);
-    setSyncMessage("firebaseError", true);
+    setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
     updatePermissions();
   }
 }
