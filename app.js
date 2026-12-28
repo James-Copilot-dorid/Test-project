@@ -26,6 +26,8 @@ const languages = {
     invalidAnimal: "Enter an animal name and a valid daily limit.", invalidFood: "Enter a valid name and quantity for each food item.",
     saved: "Routine updated.", added: "Animal added.", deleted: "Routine deleted.", loginError: "Admin sign-in failed. Check the email and password.",
     notifications: "Notifications", noNotifications: "No recent changes.", notificationAdded: "Added", notificationUpdated: "Updated", notificationDeleted: "Deleted",
+    weekdayRoutinesCopied: "existing animal routines copied into missing weekdays.",
+    weekdayRoutinesMissingSource: "Some listed animals were not found in Thursday-Sunday, so they were not copied.",
     unauthorized: "This account does not have admin access.", firebaseError: "Firebase could not be initialized. Check the app configuration.",
     translationError: "Some names could not be translated. The free translation service may be unavailable or rate-limited.",
     dayNames: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -64,6 +66,8 @@ const languages = {
     invalidAnimal: "প্রাণীর নাম ও সঠিক দৈনিক সীমা দিন।", invalidFood: "প্রতিটি খাবারের সঠিক নাম ও পরিমাণ দিন.",
     saved: "রুটিন আপডেট করা হয়েছে।", added: "নতুন প্রাণী যোগ করা হয়েছে।", deleted: "রুটিন মুছে ফেলা হয়েছে।",
     notifications: "নোটিফিকেশন", noNotifications: "সাম্প্রতিক কোনো পরিবর্তন নেই।", notificationAdded: "যোগ করা হয়েছে", notificationUpdated: "আপডেট করা হয়েছে", notificationDeleted: "মুছে ফেলা হয়েছে",
+    weekdayRoutinesCopied: "টি প্রাণীর আগের রুটিন বাকি কর্মদিবসে যোগ হয়েছে।",
+    weekdayRoutinesMissingSource: "কিছু প্রাণীর Thursday-Sunday রুটিন পাওয়া যায়নি, তাই সেগুলো কপি হয়নি।",
     loginError: "অ্যাডমিন লগইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।", unauthorized: "এই অ্যাকাউন্টের অ্যাডমিন অ্যাক্সেস নেই।",
     firebaseError: "Firebase চালু করা যায়নি। অ্যাপের কনফিগারেশন পরীক্ষা করুন।",
     translationError: "কিছু নাম অনুবাদ করা যায়নি। বিনামূল্যের অনুবাদ সেবা বন্ধ থাকতে পারে বা সীমা পূর্ণ হতে পারে।",
@@ -111,6 +115,8 @@ const languages = {
     invalidAnimal: "أدخل اسم الحيوان والحد اليومي الصحيح.", invalidFood: "أدخل اسماً وكمية صحيحين لكل صنف طعام.",
     saved: "تم تحديث الخطة.", added: "تمت إضافة الحيوان.", deleted: "تم حذف الخطة.", loginError: "فشل دخول المسؤول. تحقق من البريد وكلمة المرور.",
     notifications: "الإشعارات", noNotifications: "لا توجد تغييرات حديثة.", notificationAdded: "تمت الإضافة", notificationUpdated: "تم التحديث", notificationDeleted: "تم الحذف",
+    weekdayRoutinesCopied: "روتين حيوانات موجود نُسخ إلى أيام الأسبوع الناقصة.",
+    weekdayRoutinesMissingSource: "تعذر العثور على روتين بعض الحيوانات من الخميس إلى الأحد، لذلك لم تُنسخ.",
     unauthorized: "هذا الحساب غير مخوّل كمسؤول.", firebaseError: "تعذّر تشغيل Firebase. تحقق من إعدادات التطبيق.",
     translationError: "تعذّرت ترجمة بعض الأسماء. قد تكون خدمة الترجمة المجانية غير متاحة أو تجاوزت حد الاستخدام.",
     dayNames: ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],
@@ -156,6 +162,8 @@ const languages = {
     invalidAnimal: "पशु का नाम और सही दैनिक सीमा दर्ज करें।", invalidFood: "हर खाद्य सामग्री का सही नाम और मात्रा दर्ज करें।",
     saved: "दिनचर्या अपडेट हुई।", added: "पशु जोड़ा गया।", deleted: "दिनचर्या हटाई गई।", loginError: "एडमिन लॉगिन विफल। ईमेल और पासवर्ड जाँचें।",
     notifications: "सूचनाएँ", noNotifications: "हाल में कोई बदलाव नहीं।", notificationAdded: "जोड़ा गया", notificationUpdated: "अपडेट किया गया", notificationDeleted: "हटाया गया",
+    weekdayRoutinesCopied: "मौजूदा पशु दिनचर्याएँ बाकी कार्यदिवसों में जोड़ी गईं।",
+    weekdayRoutinesMissingSource: "कुछ पशुओं की गुरुवार-रविवार की दिनचर्या नहीं मिली, इसलिए वे कॉपी नहीं हुए।",
     unauthorized: "इस खाते को एडमिन की अनुमति नहीं है।", firebaseError: "Firebase शुरू नहीं हो सका। ऐप कॉन्फ़िगरेशन जाँचें।",
     translationError: "कुछ नामों का अनुवाद नहीं हो सका। मुफ़्त अनुवाद सेवा अनुपलब्ध हो सकती है या उसकी सीमा पूरी हो सकती है।",
     dayNames: ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
@@ -181,6 +189,19 @@ const DAYS = [
   { index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }, { index: 5 }, { index: 6 }
 ];
 const normalizeTerm = value => String(value).trim().toLowerCase().replace(/\s+/g, " ");
+const WEEKDAY_COPY_ANIMALS = new Set([
+  "Lemur",
+  "Squirrel",
+  "Baboon",
+  "Baboon (small)",
+  "Vervet",
+  "Rhesus",
+  "Mona",
+  "Rhesus (Single)",
+  "Chimpanzee (Peter)",
+  "Chimpanzee (Male)",
+  "Chimpanzee (Female)"
+].map(normalizeTerm));
 const sourceLanguage = value => {
   if (/[\u0980-\u09ff]/u.test(value)) return "bn";
   if (/[\u0600-\u06ff]/u.test(value)) return "ar";
@@ -264,6 +285,8 @@ let editingAnimalId = null;
 let toastTimeout;
 let isAdmin = false;
 let isSaving = false;
+let hasSharedSchedule = false;
+let isCopyingWeekdayRoutines = false;
 let databaseReady = false;
 let scheduleRef = null;
 let databaseRootRef = null;
@@ -765,6 +788,98 @@ async function saveSchedule(message, change) {
   }
 }
 
+async function copyMissingWeekdayRoutines() {
+  if (!isAdmin || !databaseReady || !hasSharedSchedule || isSaving || isCopyingWeekdayRoutines ||
+      !databaseRootRef || !scheduleEventsRef || !cloudUpdate || !cloudPush) return;
+
+  isCopyingWeekdayRoutines = true;
+  try {
+    const updatedSchedules = clone(schedules);
+    const copiedByDayMeal = new Map();
+    const missingSources = new Set();
+    let copiedCount = 0;
+
+    for (const meal of ["morning", "afternoon"]) {
+      const days = updatedSchedules[meal];
+      if (!Array.isArray(days) || days.length !== 7) continue;
+
+      const templates = new Map();
+      days.slice(3).flatMap(day => day.animals).forEach(animal => {
+        const key = normalizeTerm(animal.name);
+        if (WEEKDAY_COPY_ANIMALS.has(key) && !templates.has(key)) templates.set(key, animal);
+      });
+
+      for (let dayIndex = 0; dayIndex < 3; dayIndex += 1) {
+        const targetDay = days[dayIndex];
+        const existingNames = new Set(targetDay.animals.map(animal => normalizeTerm(animal.name)));
+        for (const animalName of WEEKDAY_COPY_ANIMALS) {
+          if (existingNames.has(animalName)) continue;
+          const template = templates.get(animalName);
+          if (!template) {
+            missingSources.add(animalName);
+            continue;
+          }
+
+          const copiedAnimal = clone(template);
+          copiedAnimal.id = newId();
+          copiedAnimal.items = copiedAnimal.items.map(item => ({ ...item, id: newId() }));
+          targetDay.animals.push(copiedAnimal);
+          existingNames.add(animalName);
+          copiedCount += 1;
+          const key = `${meal}|${dayIndex}`;
+          copiedByDayMeal.set(key, (copiedByDayMeal.get(key) || 0) + 1);
+        }
+      }
+    }
+
+    if (missingSources.size) {
+      console.warn("No Thursday-Sunday routine was found for:", [...missingSources]);
+    }
+    if (!copiedCount) {
+      if (missingSources.size) showToast(t("weekdayRoutinesMissingSource"));
+      return;
+    }
+
+    const updates = { feedingSchedule: updatedSchedules };
+    const newEvents = [];
+    for (const [key, count] of copiedByDayMeal) {
+      const [meal, day] = key.split("|");
+      const eventRef = cloudPush(scheduleEventsRef);
+      const event = {
+        type: "added",
+        name: `${count} animal routines`,
+        day: Number(day),
+        meal,
+        createdAt: Date.now()
+      };
+      updates[`scheduleEvents/${eventRef.key}`] = event;
+      newEvents.push({ id: eventRef.key, ...event });
+    }
+    const nextEvents = [...notificationEvents, ...newEvents]
+      .sort((left, right) => left.createdAt - right.createdAt);
+    nextEvents.slice(0, -50).forEach(oldEvent => {
+      updates[`scheduleEvents/${oldEvent.id}`] = null;
+    });
+
+    schedules = updatedSchedules;
+    schedule = schedules[selectedMeal];
+    await cloudUpdate(databaseRootRef, updates);
+    lastSyncedSchedule = clone(schedules);
+    render();
+    showToast(missingSources.size
+      ? t("weekdayRoutinesMissingSource")
+      : `${formatNumber(copiedCount)} ${t("weekdayRoutinesCopied")}`);
+  } catch (error) {
+    console.error("Could not copy existing routines into missing weekdays:", error);
+    schedules = clone(lastSyncedSchedule);
+    schedule = schedules[selectedMeal];
+    render();
+    showToast(t("saveError"));
+  } finally {
+    isCopyingWeekdayRoutines = false;
+  }
+}
+
 mealSwitch.addEventListener("click", event => {
   const button = event.target.closest("[data-meal]");
   if (!button || !schedules[button.dataset.meal]) return;
@@ -1048,9 +1163,11 @@ async function connectFirebase() {
       isAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
       if (user && !isAdmin) showToast(t("unauthorized"));
       updatePermissions();
+      void copyMissingWeekdayRoutines();
     });
     databaseSdk.onValue(scheduleRef, snapshot => {
       const remoteSchedule = snapshot.val();
+      hasSharedSchedule = false;
       if (remoteSchedule !== null) {
         if (!isValidSchedules(remoteSchedule)) {
           console.error("The shared feeding plan has an invalid format.");
@@ -1058,6 +1175,7 @@ async function connectFirebase() {
           return;
         }
         schedules = normalizeSchedules(remoteSchedule);
+        hasSharedSchedule = true;
       } else {
         schedules = makeSchedules();
       }
@@ -1065,6 +1183,7 @@ async function connectFirebase() {
       lastSyncedSchedule = clone(schedules);
       render();
       setSyncMessage("syncReady");
+      void copyMissingWeekdayRoutines();
     }, error => {
       console.error("Could not read the shared feeding plan:", error);
       setSyncMessage("syncError", true);
