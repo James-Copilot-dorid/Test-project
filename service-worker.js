@@ -1,13 +1,14 @@
-const CACHE_NAME = "feeding-routine-v4";
+const CACHE_NAME = "feeding-routine-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./app.js?v=4",
   "./manifest.webmanifest",
-  "./icon.svg?v=2",
-  "./icon-180.png?v=2",
-  "./icon-192.png?v=2",
-  "./icon-512.png?v=2"
+  "./icon.svg?v=3",
+  "./icon-180.png?v=3",
+  "./icon-192.png?v=3",
+  "./icon-512.png?v=3",
+  "./icon-1024.png"
 ];
 const APP_SHELL_URLS = new Set(APP_SHELL.map(path => new URL(path, self.registration.scope).href));
 

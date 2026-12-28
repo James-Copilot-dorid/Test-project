@@ -16,7 +16,7 @@ When the admin adds, edits, or deletes an animal routine, the schedule and a not
 
 ## Install on a phone
 
-Deploy the app over HTTPS to enable its PWA install button and offline app shell. Tap **Install app** and choose Android or iPhone. Android opens the browser's install prompt when available; otherwise, use the browser menu to install the app or add it to the home screen. On iPhone or iPad, follow the **Share → Add to Home Screen** instructions; iOS does not allow websites to trigger installation directly. The app icon is labeled **Kuwait Zoo / Animal Feeding**.
+Deploy the app over HTTPS to enable its PWA install button and offline app shell. Tap **Install app** and choose Android or iPhone. Android opens the browser's install prompt when available; otherwise, use the browser menu to install the app or add it to the home screen. On iPhone or iPad, follow the **Share → Add to Home Screen** instructions; iOS does not allow websites to trigger installation directly. The fruit-themed zoo feeding app icon is available at 180, 192, 512, 1024, and 2048 pixels.
 
 ## Local preview
 
