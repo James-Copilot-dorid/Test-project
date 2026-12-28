@@ -3,6 +3,7 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "ANIMAL CARE · WEEKLY PLANNER",
     pageTitle: "Feeding routine", subtitle: "Keep each day's food and portions organized in one place.",
     weeklySummary: "Weekly summary", animalEntries: "Weekly animal entries", foodItems: "Food items", weeklyRoutine: "Weekly routine", daysUnit: "days", language: "Language",
+    darkMode: "Switch to dark mode", lightMode: "Switch to light mode",
     installApp: "Install app", iosInstallInstructions: "On your iPhone or iPad, tap Share in Safari, then choose Add to Home Screen.",
     browserInstallInstructions: "If no install prompt appears, open your browser menu (⋮) and choose Install app or Add to Home screen.",
     chooseInstallPlatform: "Choose your device to see the install options.", androidOption: "Android", iphoneOption: "iPhone",
@@ -44,6 +45,7 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
     pageTitle: "খাবারের রুটিন", subtitle: "প্রতিদিনের খাবার ও পরিমাণ এক জায়গায় গুছিয়ে রাখুন।",
     weeklySummary: "সাপ্তাহিক সারাংশ", animalEntries: "সাপ্তাহিক প্রাণী এন্ট্রি", foodItems: "খাবারের আইটেম", weeklyRoutine: "সাপ্তাহিক রুটিন", daysUnit: "দিন", language: "ভাষা",
+    darkMode: "ডার্ক মোড চালু করুন", lightMode: "লাইট মোড চালু করুন",
     installApp: "অ্যাপ ইনস্টল করুন", iosInstallInstructions: "iPhone বা iPad-এ Safari-এর Share বোতাম চাপুন, তারপর Add to Home Screen নির্বাচন করুন।",
     browserInstallInstructions: "ইনস্টল প্রম্পট না এলে, ব্রাউজারের মেনু (⋮) থেকে Install app বা Add to Home screen নির্বাচন করুন।",
     chooseInstallPlatform: "ইনস্টল অপশন দেখতে আপনার ডিভাইস নির্বাচন করুন।", androidOption: "Android", iphoneOption: "iPhone",
@@ -96,6 +98,7 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
     pageTitle: "روتين الإطعام", subtitle: "نظّم طعام كل يوم وكمياته في مكان واحد.",
     weeklySummary: "ملخص الأسبوع", animalEntries: "سجلات الحيوانات الأسبوعية", foodItems: "أصناف الطعام", weeklyRoutine: "الروتين الأسبوعي", daysUnit: "أيام", language: "اللغة",
+    darkMode: "تفعيل الوضع الداكن", lightMode: "تفعيل الوضع الفاتح",
     installApp: "تثبيت التطبيق", iosInstallInstructions: "على iPhone أو iPad، اضغط على «مشاركة» في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».",
     browserInstallInstructions: "إذا لم يظهر طلب التثبيت، افتح قائمة المتصفح (⋮) واختر تثبيت التطبيق أو الإضافة إلى الشاشة الرئيسية.",
     chooseInstallPlatform: "اختر جهازك لعرض خيارات التثبيت.", androidOption: "Android", iphoneOption: "iPhone",
@@ -144,6 +147,7 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
     pageTitle: "भोजन दिनचर्या", subtitle: "हर दिन का भोजन और मात्रा एक ही जगह व्यवस्थित रखें।",
     weeklySummary: "साप्ताहिक सारांश", animalEntries: "साप्ताहिक पशु प्रविष्टियाँ", foodItems: "खाद्य सामग्री", weeklyRoutine: "साप्ताहिक दिनचर्या", daysUnit: "दिन", language: "भाषा",
+    darkMode: "डार्क मोड चालू करें", lightMode: "लाइट मोड चालू करें",
     installApp: "ऐप इंस्टॉल करें", iosInstallInstructions: "iPhone या iPad पर Safari में Share पर टैप करें, फिर Add to Home Screen चुनें।",
     browserInstallInstructions: "इंस्टॉल प्रॉम्प्ट न दिखे, तो ब्राउज़र मेनू (⋮) खोलें और Install app या Add to Home screen चुनें।",
     chooseInstallPlatform: "इंस्टॉल विकल्प देखने के लिए अपना डिवाइस चुनें।", androidOption: "Android", iphoneOption: "iPhone",
@@ -334,10 +338,31 @@ const languageSelect = $("languageSelect");
 const notificationButton = $("notificationButton");
 const notificationPanel = $("notificationPanel");
 const notificationList = $("notificationList");
+const themeToggle = $("themeToggle");
 const installAppButton = $("installAppButton");
 const installInstructionsDialog = $("installInstructionsDialog");
 const installInstructionsText = $("installInstructionsText");
 const t = key => languages[language][key];
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+let themePreference = "system";
+try {
+  const savedTheme = localStorage.getItem("animal-feeding-theme");
+  if (savedTheme === "light" || savedTheme === "dark") themePreference = savedTheme;
+} catch (error) {
+  console.error("Could not read the saved theme preference:", error);
+}
+function applyTheme() {
+  const isDark = themePreference === "dark" || (themePreference === "system" && systemTheme.matches);
+  const theme = isDark ? "dark" : "light";
+  const label = t(isDark ? "lightMode" : "darkMode");
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.title = label;
+  themeToggle.querySelector('[data-theme-icon="dark"]').hidden = isDark;
+  themeToggle.querySelector('[data-theme-icon="light"]').hidden = !isDark;
+  document.querySelector('meta[name="theme-color"]').content = isDark ? "#101923" : "#f4f6f1";
+}
 const locale = () => ({ en: "en-US", ar: "ar-u-nu-arab", bn: "bn-BD", hi: "hi-IN-u-nu-deva" })[language];
 const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
@@ -539,6 +564,7 @@ function setLanguage(nextLanguage) {
   passwordToggle.setAttribute("aria-label", t(passwordInput.type === "password" ? "showPassword" : "hidePassword"));
   updatePermissions();
   setSyncMessage(syncMessageKey, !["syncReady", "syncLoading"].includes(syncMessageKey));
+  applyTheme();
   renderNotifications();
 }
 
@@ -910,6 +936,23 @@ weekStrip.addEventListener("click", event => {
   render();
 });
 languageSelect.addEventListener("change", event => setLanguage(event.target.value));
+themeToggle.addEventListener("click", () => {
+  themePreference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("animal-feeding-theme", themePreference);
+  } catch (error) {
+    console.error("Could not save the theme preference:", error);
+  }
+  applyTheme();
+});
+const updateThemeFromSystem = () => {
+  if (themePreference === "system") applyTheme();
+};
+if (typeof systemTheme.addEventListener === "function") {
+  systemTheme.addEventListener("change", updateThemeFromSystem);
+} else {
+  systemTheme.addListener(updateThemeFromSystem);
+}
 installAppButton.addEventListener("click", async () => {
   if (!isStandalone) installInstructionsDialog.showModal();
 });

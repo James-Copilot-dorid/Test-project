@@ -12,6 +12,8 @@ A responsive weekly feeding planner with separate morning and afternoon plans, p
 
 The first admin edit creates the shared `feedingSchedule` data from an empty weekly plan. Existing weekly schedule data is shown in both the morning and afternoon plans when the app is upgraded; subsequent edits are saved independently for each feeding time. The app saves the latest shared plan on each device for offline viewing. Open the app online at least once on each device to cache the plan; offline changes cannot be synchronized. Do not put service-account keys or other private credentials in the client; Firebase web-app configuration is public, and database rules enforce write access.
 
+The app supports light and dark themes. It follows the device theme until the user chooses a mode, then remembers that choice on the device.
+
 When the admin adds, edits, or deletes an animal routine, the schedule and a notification event are saved together in Realtime Database. Open web sessions receive the change in real time; the bell shows recent events and unread counts on that device. The app keeps the latest 50 events. These are in-app notifications and do not send push notifications when the site is closed.
 
 ## Install on a phone

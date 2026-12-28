@@ -11,6 +11,16 @@
   <link rel="apple-touch-icon" href="./icon-180.png?v=4">
   <link rel="icon" type="image/png" href="./icon-192.png?v=4">
   <title>FEEDING ROUTINE - KUWAIT ZOO ANIMALS</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("animal-feeding-theme");
+      if (savedTheme === "dark" || (savedTheme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) {
+      console.error("Could not load the saved theme preference:", error);
+    }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -97,6 +107,19 @@
       box-shadow: 0 5px 16px rgb(44 74 107 / 5%);
     }
     .notification-button svg { width: 20px; height: 20px; }
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid #dde5ef;
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 5px 16px rgb(44 74 107 / 5%);
+    }
+    .theme-toggle svg { width: 19px; height: 19px; }
     .notification-badge {
       position: absolute;
       top: -6px;
@@ -540,6 +563,145 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
     .footer { margin-top: 18px; color: #8a9287; text-align: center; font-size: 10px; }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e6edf7;
+      --muted: #a7b4c5;
+      --line: #344257;
+      --paper: #1b2736;
+      --canvas: #101923;
+      --green-soft: #1b3c35;
+      --shadow: 0 18px 45px rgb(0 0 0 / 22%);
+    }
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 5% 12%, rgb(167 117 64 / 8%), transparent 22rem),
+        radial-gradient(circle at 94% 8%, rgb(89 111 184 / 11%), transparent 24rem),
+        var(--canvas);
+    }
+    :root[data-theme="dark"] .topbar {
+      background: rgb(20 30 43 / 94%);
+      border-color: #29374a;
+    }
+    :root[data-theme="dark"] .brand-sub,
+    :root[data-theme="dark"] .subtitle,
+    :root[data-theme="dark"] .planner-head p,
+    :root[data-theme="dark"] .day-total,
+    :root[data-theme="dark"] .stat-label,
+    :root[data-theme="dark"] .animal-meta,
+    :root[data-theme="dark"] .dialog-head p,
+    :root[data-theme="dark"] .footer { color: #a7b4c5; }
+    :root[data-theme="dark"] .admin-pill { color: #c5d0df; }
+    :root[data-theme="dark"] .notification-button,
+    :root[data-theme="dark"] .theme-toggle,
+    :root[data-theme="dark"] .language-select,
+    :root[data-theme="dark"] .notification-panel,
+    :root[data-theme="dark"] .dialog-content {
+      color: var(--ink);
+      background: #1b2736;
+      border-color: #344257;
+    }
+    :root[data-theme="dark"] .notification-button:hover,
+    :root[data-theme="dark"] .theme-toggle:hover { background: #2b3a4d; }
+    :root[data-theme="dark"] .notification-badge { border-color: #1b2736; }
+    :root[data-theme="dark"] .notification-item { background: #243244; }
+    :root[data-theme="dark"] .notification-item.unread { background: #1d4038; }
+    :root[data-theme="dark"] .intro {
+      border-color: #2e403c;
+      background: linear-gradient(120deg, #1a2834 0%, #1b302f 58%, #20372f 100%);
+    }
+    :root[data-theme="dark"] .eyebrow { color: #a9a9f3; }
+    :root[data-theme="dark"] h1 { background-image: linear-gradient(90deg, #e6edf7 10%, #71d5b3 88%); }
+    :root[data-theme="dark"] .date-label {
+      color: #c3cfde;
+      background: #1b2736;
+      border-color: #344257;
+    }
+    :root[data-theme="dark"] .stat { background: #24344a; border-color: #35465b; }
+    :root[data-theme="dark"] .stat:nth-child(2) { background: #203a34; }
+    :root[data-theme="dark"] .stat-icon { background: linear-gradient(145deg, #32445f, #293a52); }
+    :root[data-theme="dark"] .stat:nth-child(2) .stat-icon { background: linear-gradient(145deg, #2d5548, #25473c); }
+    :root[data-theme="dark"] .stat:nth-child(3) .stat-icon { background: linear-gradient(145deg, #32445f, #293a52); }
+    :root[data-theme="dark"] .planner { background: #1b2838; border-color: #344257; }
+    :root[data-theme="dark"] .planner-head,
+    :root[data-theme="dark"] .meal-switch-wrap { background: #202f43; }
+    :root[data-theme="dark"] .meal-switch { background: #172333; border-color: #35465b; }
+    :root[data-theme="dark"] .meal-switch-label,
+    :root[data-theme="dark"] .meal-switch button { color: #c1ccda; }
+    :root[data-theme="dark"] .meal-switch button.active { color: #fff; }
+    :root[data-theme="dark"] .day-button {
+      color: #c1ccda;
+      background: #263448;
+      border-color: #344257;
+    }
+    :root[data-theme="dark"] .day-button.today:not(.active) {
+      color: #9ce0c7;
+      background: #203a34;
+      border-color: #3a7766;
+    }
+    :root[data-theme="dark"] .day-body {
+      background: linear-gradient(180deg, #1c332f 0%, #1b302c 100%);
+      border-color: #2d423e;
+    }
+    :root[data-theme="dark"] .animal-card {
+      background: #23344c;
+      border-color: #34465d;
+    }
+    :root[data-theme="dark"] .animal-card:nth-child(3n + 2) { background: #203a34; }
+    :root[data-theme="dark"] .animal-card:nth-child(3n + 3) { background: #23344c; }
+    :root[data-theme="dark"] .animal-avatar { background: linear-gradient(145deg, #354a69, #2b3e5b); }
+    :root[data-theme="dark"] .animal-card:nth-child(3n + 2) .animal-avatar { background: linear-gradient(145deg, #315846, #294a3c); }
+    :root[data-theme="dark"] .animal-card:nth-child(3n + 3) .animal-avatar { background: linear-gradient(145deg, #354a69, #2b3e5b); }
+    :root[data-theme="dark"] .animal-limit {
+      color: #a9e3ca;
+      background: #244b3d;
+      border-color: #376a55;
+    }
+    :root[data-theme="dark"] .icon-button { color: #a9b5c4; }
+    :root[data-theme="dark"] .icon-button:hover { background: #2c3b4e; }
+    :root[data-theme="dark"] .icon-button.delete:hover { color: #ffaaa0; background: #492e30; }
+    :root[data-theme="dark"] .food-chip {
+      color: #dce6f2;
+      background: linear-gradient(135deg, #2c3e59, #294238);
+      border-color: #3a4b60;
+    }
+    :root[data-theme="dark"] .food-chip:nth-child(3n + 2) {
+      background: linear-gradient(135deg, #29463a, #263d34);
+      border-color: #3a5b4c;
+    }
+    :root[data-theme="dark"] .food-chip:nth-child(3n + 3) {
+      background: linear-gradient(135deg, #2c3e59, #283951);
+      border-color: #3a4b60;
+    }
+    :root[data-theme="dark"] .food-qty {
+      color: #b7ead2;
+      background: #1a3028;
+      border-color: #365b4a;
+    }
+    :root[data-theme="dark"] .button:not(.primary) {
+      color: #c5d0df;
+      background: #202e40;
+      border-color: #39495c;
+    }
+    :root[data-theme="dark"] .button:not(.primary):hover { background: #2b3a4d; }
+    :root[data-theme="dark"] .note {
+      color: #b5c7dc;
+      background: #1c2d40;
+      border-color: #33475e;
+    }
+    :root[data-theme="dark"] .note strong { color: #b5d5f7; }
+    :root[data-theme="dark"] .sync-status.error { color: #ffc0b5; background: #482d30; }
+    :root[data-theme="dark"] .sync-status.connected { color: #a9e3ca; background: #1d4038; border-color: #315d4e; }
+    :root[data-theme="dark"] dialog { color: var(--ink); background: var(--paper); }
+    :root[data-theme="dark"] .field-label { color: #c5d0df; }
+    :root[data-theme="dark"] .input {
+      color: var(--ink);
+      background: #111c29;
+      border-color: #3b4b60;
+    }
+    :root[data-theme="dark"] .input::placeholder { color: #8493a7; }
+    :root[data-theme="dark"] .food-remove { color: #ffb6ac; background: #492e30; }
+    :root[data-theme="dark"] :focus-visible { outline: 2px solid #91baff; outline-offset: 2px; }
     @media (max-width: 680px) {
       main { width: min(100% - 28px, 560px); padding-top: 30px; }
       .topbar { height: 66px; padding: 0 16px; }
@@ -552,6 +714,8 @@
       .topbar.install-available .topbar-actions { width: 100%; justify-content: flex-end; }
       .notification-button { width: 36px; height: 38px; }
       .notification-button svg { width: 18px; height: 18px; }
+      .theme-toggle { width: 36px; height: 38px; }
+      .theme-toggle svg { width: 17px; height: 17px; }
       .notification-panel { position: fixed; top: 72px; right: 14px; left: auto; }
       .language-select { flex: 0 0 96px; width: 96px; min-height: 38px; padding: 5px 24px 5px 8px; font-size: 11px; }
       .topbar-actions > .button { max-width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -604,6 +768,8 @@
       .dialog-content { padding: 20px 17px; }
     }
     @media (max-width: 390px) {
+      .topbar { height: auto; min-height: 66px; flex-wrap: wrap; row-gap: 6px; padding-block: 8px; }
+      .topbar:not(.install-available) .topbar-actions { width: 100%; justify-content: flex-end; }
       #installAppButton { font-size: 9px; }
       .stats { grid-template-columns: 1fr 1fr; }
       .stat:last-child { grid-column: 1 / -1; }
@@ -619,6 +785,7 @@
       .brand-sub { font-size: 7px; }
       .topbar-actions { gap: 4px; }
       .notification-button { width: 32px; height: 36px; }
+      .theme-toggle { width: 32px; height: 36px; }
       .language-select { flex-basis: 96px; width: 96px; }
       .topbar-actions > .button { flex: 0 0 76px; max-width: 76px; padding-inline: 6px; font-size: 10px; }
     }
@@ -645,6 +812,10 @@
             <div id="notificationList" aria-live="polite"></div>
           </section>
         </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg data-theme-icon="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"></path></svg>
+          <svg data-theme-icon="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        </button>
         <select class="language-select" id="languageSelect" aria-label="Language" data-i18n-aria="language">
           <option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option>
         </select>
@@ -777,6 +948,6 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="app.js?v=7"></script>
 </body>
 </html>
