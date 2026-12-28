@@ -16,7 +16,7 @@ When the admin adds, edits, or deletes an animal routine, the schedule and a not
 
 ## Install on a phone
 
-Deploy the app over HTTPS to enable its PWA install button and offline app shell. Tap **Install app** and choose Android or iPhone. Android opens the browser's install prompt when available; otherwise, use the browser menu to install the app or add it to the home screen. On iPhone or iPad, follow the **Share → Add to Home Screen** instructions; iOS does not allow websites to trigger installation directly. The supplied 1254 × 1254 Kuwait Zoo artwork appears in the responsive home banner, brand mark, and photo-based app icons from 180 to 2048 pixels.
+Deploy the app over HTTPS to enable its PWA install button and offline app shell. Tap **Install app** and choose Android or iPhone. Android opens the browser's install prompt when available; otherwise, use the browser menu to install the app or add it to the home screen. On iPhone or iPad, follow the **Share → Add to Home Screen** instructions; iOS does not allow websites to trigger installation directly. The supplied 1254 × 1254 Kuwait Zoo artwork appears in the responsive home banner, brand mark, and photo-based app icons from 180 to 2048 pixels; Android also has a dedicated maskable icon to fill launcher shapes cleanly.
 
 ## Local preview
 

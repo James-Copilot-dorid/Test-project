@@ -1,4 +1,4 @@
-const CACHE_NAME = "feeding-routine-v6";
+const CACHE_NAME = "feeding-routine-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const APP_SHELL = [
   "./icon-180.png?v=4",
   "./icon-192.png?v=4",
   "./icon-512.png?v=4",
+  "./icon-maskable-512.png?v=1",
   "./zoo-feeding-artwork.png"
 ];
 const APP_SHELL_URLS = new Set(APP_SHELL.map(path => new URL(path, self.registration.scope).href));
