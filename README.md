@@ -1,6 +1,6 @@
 # Animal Feeding Routine
 
-A responsive weekly feeding planner with separate morning and afternoon plans, plus English, Arabic, Bangla, and Hindi interfaces. English is the default; each device remembers its own language. Feeding plans are shared live through Firebase Realtime Database, and only the configured admin can change them.
+A responsive weekly feeding planner with separate morning and afternoon plans, with weekdays displayed Saturday through Friday, plus English, Arabic, Bangla, and Hindi interfaces. English is the default; each device remembers its own language. Feeding plans are shared live through Firebase Realtime Database, and only the configured admin can change them.
 
 ## Firebase setup
 

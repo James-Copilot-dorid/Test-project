@@ -195,9 +195,7 @@ const languages = {
   }
 };
 
-const DAYS = [
-  { index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }, { index: 5 }, { index: 6 }
-];
+const DAY_DISPLAY_ORDER = [5, 6, 0, 1, 2, 3, 4];
 const normalizeTerm = value => String(value).trim().toLowerCase().replace(/\s+/g, " ");
 const WEEKDAY_COPY_ANIMALS = new Set([
   "Lemur",
@@ -576,10 +574,10 @@ function render() {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  weekStrip.innerHTML = DAYS.map((day, index) => {
-    const isToday = index === currentDay();
-    return `<button class="day-button${index === selectedDay ? " active" : ""}${isToday ? " today" : ""}" type="button" role="tab" aria-selected="${index === selectedDay}" data-day="${index}">
-      <span class="day-short">${messages.dayShort[index]}</span><span class="day-count">${formatNumber(schedule[index].animals.length)} ${animalCountLabel(schedule[index].animals.length)}</span>
+  weekStrip.innerHTML = DAY_DISPLAY_ORDER.map(dayIndex => {
+    const isToday = dayIndex === currentDay();
+    return `<button class="day-button${dayIndex === selectedDay ? " active" : ""}${isToday ? " today" : ""}" type="button" role="tab" aria-selected="${dayIndex === selectedDay}" data-day="${dayIndex}">
+      <span class="day-short">${messages.dayShort[dayIndex]}</span><span class="day-count">${formatNumber(schedule[dayIndex].animals.length)} ${animalCountLabel(schedule[dayIndex].animals.length)}</span>
     </button>`;
   }).join("");
 

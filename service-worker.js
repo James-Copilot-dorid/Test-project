@@ -1,8 +1,8 @@
-const CACHE_NAME = "feeding-routine-v14";
+const CACHE_NAME = "feeding-routine-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./app.js?v=7",
+  "./app.js?v=8",
   "./manifest.webmanifest",
   "./icon-180.png?v=4",
   "./icon-192.png?v=4",
