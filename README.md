@@ -14,6 +14,10 @@ The first admin edit creates the shared `feedingSchedule` data from the sample r
 
 When the admin adds, edits, or deletes an animal routine, the schedule and a notification event are saved together in Realtime Database. Open web sessions receive the change in real time; the bell shows recent events and unread counts on that device. The app keeps the latest 50 events. These are in-app notifications and do not send push notifications when the site is closed.
 
+## Install on a phone
+
+Deploy the app over HTTPS to enable its PWA install button and offline app shell. Tap **Install app** and choose Android or iPhone. Android opens the browser's install prompt when available; otherwise, use the browser menu to install the app or add it to the home screen. On iPhone or iPad, follow the **Share → Add to Home Screen** instructions; iOS does not allow websites to trigger installation directly. The app icon is labeled **Kuwait Zoo / Animal Feeding**.
+
 ## Local preview
 
 Open `index.html` in a browser to preview the sample plan and language selector. Firebase modules are loaded from Google's CDN after Firebase configuration is added. For Firebase authentication and database access, serve the page from an HTTPS host or a local web server.

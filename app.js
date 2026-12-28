@@ -3,6 +3,9 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "ANIMAL CARE · WEEKLY PLANNER",
     pageTitle: "Feeding routine", subtitle: "Keep each day's food and portions organized in one place.",
     weeklySummary: "Weekly summary", animalEntries: "Weekly animal entries", foodItems: "Food items", weeklyRoutine: "Weekly routine", daysUnit: "days", language: "Language",
+    installApp: "Install app", iosInstallInstructions: "On your iPhone or iPad, tap Share in Safari, then choose Add to Home Screen.",
+    browserInstallInstructions: "If no install prompt appears, open your browser menu (⋮) and choose Install app or Add to Home screen.",
+    chooseInstallPlatform: "Choose your device to see the install options.", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "Weekly feeding plan", plannerHint: "Choose a feeding time and day to see animals and food portions", morning: "Morning", afternoon: "Afternoon", feedingTime: "Feeding time", addAnimal: "Add animal",
     daysOfWeek: "Days of the week", animals: "animals", animal: "animal", dailyLimit: "Daily limit", dailyLimitSummary: "Each animal has its own daily limit.", grams: "g",
     storageLabel: "Shared database:", syncLoading: "Connecting to shared feeding plan…", syncReady: "Live shared plan. Changes sync across devices.",
@@ -38,6 +41,9 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
     pageTitle: "খাবারের রুটিন", subtitle: "প্রতিদিনের খাবার ও পরিমাণ এক জায়গায় গুছিয়ে রাখুন।",
     weeklySummary: "সাপ্তাহিক সারাংশ", animalEntries: "সাপ্তাহিক প্রাণী এন্ট্রি", foodItems: "খাবারের আইটেম", weeklyRoutine: "সাপ্তাহিক রুটিন", daysUnit: "দিন", language: "ভাষা",
+    installApp: "অ্যাপ ইনস্টল করুন", iosInstallInstructions: "iPhone বা iPad-এ Safari-এর Share বোতাম চাপুন, তারপর Add to Home Screen নির্বাচন করুন।",
+    browserInstallInstructions: "ইনস্টল প্রম্পট না এলে, ব্রাউজারের মেনু (⋮) থেকে Install app বা Add to Home screen নির্বাচন করুন।",
+    chooseInstallPlatform: "ইনস্টল অপশন দেখতে আপনার ডিভাইস নির্বাচন করুন।", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "খাবারের সময় ও দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", morning: "সকাল", afternoon: "বিকাল", feedingTime: "খাবারের সময়", addAnimal: "প্রাণী যোগ করুন",
     daysOfWeek: "সপ্তাহের দিন", animals: "টি প্রাণী", animal: "টি প্রাণী", dailyLimit: "দৈনিক সীমা", dailyLimitSummary: "প্রতিটি প্রাণীর জন্য আলাদা দৈনিক সীমা নির্ধারিত।", grams: "গ্রাম",
     storageLabel: "শেয়ার করা ডেটাবেস:", syncLoading: "শেয়ার করা খাবারের তালিকার সাথে সংযোগ হচ্ছে…", syncReady: "লাইভ শেয়ার করা তালিকা। পরিবর্তন সব ডিভাইসে সিঙ্ক হবে।",
@@ -82,6 +88,9 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
     pageTitle: "روتين الإطعام", subtitle: "نظّم طعام كل يوم وكمياته في مكان واحد.",
     weeklySummary: "ملخص الأسبوع", animalEntries: "سجلات الحيوانات الأسبوعية", foodItems: "أصناف الطعام", weeklyRoutine: "الروتين الأسبوعي", daysUnit: "أيام", language: "اللغة",
+    installApp: "تثبيت التطبيق", iosInstallInstructions: "على iPhone أو iPad، اضغط على «مشاركة» في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».",
+    browserInstallInstructions: "إذا لم يظهر طلب التثبيت، افتح قائمة المتصفح (⋮) واختر تثبيت التطبيق أو الإضافة إلى الشاشة الرئيسية.",
+    chooseInstallPlatform: "اختر جهازك لعرض خيارات التثبيت.", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر وقت الإطعام واليوم لعرض الحيوانات وكميات الطعام", morning: "الصباح", afternoon: "بعد الظهر", feedingTime: "وقت الإطعام", addAnimal: "إضافة حيوان",
     daysOfWeek: "أيام الأسبوع", animals: "حيوانات", animal: "حيوان", dailyLimit: "الحد اليومي", dailyLimitSummary: "لكل حيوان حد يومي خاص به.", grams: "غ",
     storageLabel: "قاعدة البيانات المشتركة:", syncLoading: "جارٍ الاتصال بخطة الإطعام المشتركة…", syncReady: "الخطة المشتركة مباشرة. تتم مزامنة التغييرات بين الأجهزة.",
@@ -124,6 +133,9 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
     pageTitle: "भोजन दिनचर्या", subtitle: "हर दिन का भोजन और मात्रा एक ही जगह व्यवस्थित रखें।",
     weeklySummary: "साप्ताहिक सारांश", animalEntries: "साप्ताहिक पशु प्रविष्टियाँ", foodItems: "खाद्य सामग्री", weeklyRoutine: "साप्ताहिक दिनचर्या", daysUnit: "दिन", language: "भाषा",
+    installApp: "ऐप इंस्टॉल करें", iosInstallInstructions: "iPhone या iPad पर Safari में Share पर टैप करें, फिर Add to Home Screen चुनें।",
+    browserInstallInstructions: "इंस्टॉल प्रॉम्प्ट न दिखे, तो ब्राउज़र मेनू (⋮) खोलें और Install app या Add to Home screen चुनें।",
+    chooseInstallPlatform: "इंस्टॉल विकल्प देखने के लिए अपना डिवाइस चुनें।", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए भोजन का समय और दिन चुनें", morning: "सुबह", afternoon: "दोपहर", feedingTime: "भोजन का समय", addAnimal: "पशु जोड़ें",
     daysOfWeek: "सप्ताह के दिन", animals: "पशु", animal: "पशु", dailyLimit: "दैनिक सीमा", dailyLimitSummary: "हर पशु की अपनी दैनिक सीमा है।", grams: "ग्रा",
     storageLabel: "साझा डेटाबेस:", syncLoading: "साझा भोजन योजना से जुड़ रहे हैं…", syncReady: "लाइव साझा योजना। बदलाव सभी डिवाइस पर सिंक होंगे।",
@@ -286,12 +298,42 @@ const languageSelect = $("languageSelect");
 const notificationButton = $("notificationButton");
 const notificationPanel = $("notificationPanel");
 const notificationList = $("notificationList");
+const installAppButton = $("installAppButton");
+const installInstructionsDialog = $("installInstructionsDialog");
+const installInstructionsText = $("installInstructionsText");
 const t = key => languages[language][key];
 const locale = () => ({ en: "en-US", ar: "ar-u-nu-arab", bn: "bn-BD", hi: "hi-IN-u-nu-deva" })[language];
 const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let deferredInstallPrompt = null;
+function showInstallInstructions(key) {
+  installInstructionsText.dataset.i18n = key;
+  installInstructionsText.textContent = t(key);
+  installInstructionsText.hidden = false;
+}
+function setInstallButtonVisible(visible) {
+  installAppButton.hidden = !visible;
+  $("appTopbar").classList.toggle("install-available", visible);
+}
+setInstallButtonVisible(!isStandalone);
+window.addEventListener("beforeinstallprompt", event => {
+  if (isStandalone) return;
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  setInstallButtonVisible(true);
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  setInstallButtonVisible(false);
+});
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("./service-worker.js").catch(error => {
+    console.error("Could not register the app service worker:", error);
+  });
+}
 try {
   lastNotificationsReadAt = Number(localStorage.getItem("animal-feeding-notifications-read-at")) || 0;
 } catch (error) {
@@ -737,6 +779,37 @@ weekStrip.addEventListener("click", event => {
   render();
 });
 languageSelect.addEventListener("change", event => setLanguage(event.target.value));
+installAppButton.addEventListener("click", async () => {
+  if (!isStandalone) installInstructionsDialog.showModal();
+});
+$("installAndroidButton").addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    showInstallInstructions("browserInstallInstructions");
+    return;
+  }
+  const installPrompt = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  installInstructionsDialog.close();
+  installAppButton.disabled = true;
+  try {
+    await installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === "accepted") setInstallButtonVisible(false);
+    else {
+      showInstallInstructions("browserInstallInstructions");
+      installInstructionsDialog.showModal();
+    }
+  } catch (error) {
+    console.error("Could not show the app install prompt:", error);
+    showInstallInstructions("browserInstallInstructions");
+    installInstructionsDialog.showModal();
+  } finally {
+    installAppButton.disabled = false;
+  }
+});
+$("installIphoneButton").addEventListener("click", () => showInstallInstructions("iosInstallInstructions"));
+$("closeInstallInstructionsButton").addEventListener("click", () => installInstructionsDialog.close());
+$("doneInstallInstructionsButton").addEventListener("click", () => installInstructionsDialog.close());
 notificationButton.addEventListener("click", () => {
   notificationPanel.hidden = !notificationPanel.hidden;
   if (!notificationPanel.hidden) markNotificationsRead();

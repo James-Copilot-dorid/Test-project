@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#16856b"/>
+  <g transform="translate(71 5) scale(.72)">
+    <path d="M365 118c-126 11-214 63-234 155-14 66 29 120 91 120 93 0 142-104 143-275Z" fill="#fff"/>
+    <path d="M150 358c58-65 116-119 196-183" fill="none" stroke="#16856b" stroke-linecap="round" stroke-width="20"/>
+    <path d="m244 269 4-88m-4 88 88-8" fill="none" stroke="#16856b" stroke-linecap="round" stroke-width="16"/>
+  </g>
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" text-anchor="middle">
+    <text x="256" y="365">KUWAIT ZOO</text>
+    <text x="256" y="420" font-size="32">ANIMAL FEEDING</text>
+  </g>
+</svg>
