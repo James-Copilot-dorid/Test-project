@@ -77,7 +77,9 @@ const languages = {
     dayShort: ["সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি", "রবি"],
     animalNames: {
       "red panda": "লাল পান্ডা", capuchin: "কাপুচিন বানর", meerkat: "মিরক্যাট", macaw: "ম্যাকাও",
-      tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", squirrel: "কাঠবিড়ালি", mona: "মোনা",
+      tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", "chimpanzee (peter)": "শিম্পাঞ্জি (পিটার)",
+      "chimpanzee (male)": "শিম্পাঞ্জি (পুরুষ)", "chimpanzee (female)": "শিম্পাঞ্জি (স্ত্রী)",
+      squirrel: "কাঠবিড়ালি", mona: "মোনা",
       baboon: "বেবুন", "baboon(small)": "ছোট বেবুন", "baboon (small)": "ছোট বেবুন", vervet: "ভার্ভেট বানর"
     },
     foodNames: {
