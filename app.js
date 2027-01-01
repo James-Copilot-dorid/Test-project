@@ -30,7 +30,9 @@ const languages = {
     addTitle: "Add animal", editTitle: "Edit routine", createFor: "Create a feeding plan for", editFor: "Feeding plan for",
     deleteConfirm: "Delete the feeding routine for", saveError: "Could not save changes to the shared database.",
     invalidAnimal: "Enter an animal name and a valid daily limit.", invalidFood: "Enter a valid name and quantity for each food item.",
-    saved: "Routine updated.", added: "Animal added.", deleted: "Routine deleted.", loginError: "Admin sign-in failed. Check the email and password.",
+    saved: "Routine updated.", added: "Animal added.",
+    savedWithMissingTranslations: "Saved, but some translations are missing. Names stay as entered.",
+    deleted: "Routine deleted.", loginError: "Admin sign-in failed. Check the email and password.",
     notifications: "Notifications", noNotifications: "No recent changes.", notificationAdded: "Added", notificationUpdated: "Updated", notificationDeleted: "Deleted",
     weekdayRoutinesCopied: "existing animal routines copied into missing weekdays.",
     weekdayRoutinesMissingSource: "Some listed animals were not found in Thursday-Sunday, so they were not copied.",
@@ -76,7 +78,9 @@ const languages = {
     addTitle: "প্রাণী যোগ করুন", editTitle: "রুটিন সম্পাদনা", createFor: "এই দিনের খাবারের রুটিন তৈরি করুন:", editFor: "এই দিনের খাবারের তালিকা:",
     deleteConfirm: "এর খাবারের রুটিন মুছে ফেলবেন:", saveError: "শেয়ার করা ডেটাবেসে পরিবর্তন সেভ করা যায়নি।",
     invalidAnimal: "প্রাণীর নাম ও সঠিক দৈনিক সীমা দিন।", invalidFood: "প্রতিটি খাবারের সঠিক নাম ও পরিমাণ দিন.",
-    saved: "রুটিন আপডেট করা হয়েছে।", added: "নতুন প্রাণী যোগ করা হয়েছে।", deleted: "রুটিন মুছে ফেলা হয়েছে।",
+    saved: "রুটিন আপডেট করা হয়েছে।", added: "নতুন প্রাণী যোগ করা হয়েছে।",
+    savedWithMissingTranslations: "সেভ হয়েছে, তবে কিছু অনুবাদ বাকি। নামগুলো যেভাবে দেওয়া হয়েছে সেভাবেই থাকবে।",
+    deleted: "রুটিন মুছে ফেলা হয়েছে।",
     notifications: "নোটিফিকেশন", noNotifications: "সাম্প্রতিক কোনো পরিবর্তন নেই।", notificationAdded: "যোগ করা হয়েছে", notificationUpdated: "আপডেট করা হয়েছে", notificationDeleted: "মুছে ফেলা হয়েছে",
     weekdayRoutinesCopied: "টি প্রাণীর আগের রুটিন বাকি কর্মদিবসে যোগ হয়েছে।",
     weekdayRoutinesMissingSource: "কিছু প্রাণীর Thursday-Sunday রুটিন পাওয়া যায়নি, তাই সেগুলো কপি হয়নি।",
@@ -133,7 +137,9 @@ const languages = {
     addTitle: "إضافة حيوان", editTitle: "تعديل الخطة", createFor: "إنشاء خطة إطعام لهذا اليوم:", editFor: "خطة الإطعام لهذا اليوم:",
     deleteConfirm: "هل تريد حذف خطة الإطعام لـ", saveError: "تعذر حفظ التغييرات في قاعدة البيانات المشتركة.",
     invalidAnimal: "أدخل اسم الحيوان والحد اليومي الصحيح.", invalidFood: "أدخل اسماً وكمية صحيحين لكل صنف طعام.",
-    saved: "تم تحديث الخطة.", added: "تمت إضافة الحيوان.", deleted: "تم حذف الخطة.", loginError: "فشل دخول المسؤول. تحقق من البريد وكلمة المرور.",
+    saved: "تم تحديث الخطة.", added: "تمت إضافة الحيوان.",
+    savedWithMissingTranslations: "تم الحفظ، لكن بعض الترجمات غير متوفرة. ستبقى الأسماء كما أُدخلت.",
+    deleted: "تم حذف الخطة.", loginError: "فشل دخول المسؤول. تحقق من البريد وكلمة المرور.",
     notifications: "الإشعارات", noNotifications: "لا توجد تغييرات حديثة.", notificationAdded: "تمت الإضافة", notificationUpdated: "تم التحديث", notificationDeleted: "تم الحذف",
     weekdayRoutinesCopied: "روتين حيوانات موجود نُسخ إلى أيام الأسبوع الناقصة.",
     weekdayRoutinesMissingSource: "تعذر العثور على روتين بعض الحيوانات من الخميس إلى الأحد، لذلك لم تُنسخ.",
@@ -186,7 +192,9 @@ const languages = {
     addTitle: "पशु जोड़ें", editTitle: "दिनचर्या बदलें", createFor: "इस दिन की भोजन योजना बनाएँ:", editFor: "इस दिन की भोजन योजना:",
     deleteConfirm: "की भोजन दिनचर्या हटाएँ:", saveError: "साझा डेटाबेस में बदलाव सहेजे नहीं जा सके।",
     invalidAnimal: "पशु का नाम और सही दैनिक सीमा दर्ज करें।", invalidFood: "हर खाद्य सामग्री का सही नाम और मात्रा दर्ज करें।",
-    saved: "दिनचर्या अपडेट हुई।", added: "पशु जोड़ा गया।", deleted: "दिनचर्या हटाई गई।", loginError: "एडमिन लॉगिन विफल। ईमेल और पासवर्ड जाँचें।",
+    saved: "दिनचर्या अपडेट हुई।", added: "पशु जोड़ा गया।",
+    savedWithMissingTranslations: "सहेजा गया, लेकिन कुछ अनुवाद नहीं मिले। नाम वैसे ही रहेंगे जैसे दर्ज किए गए।",
+    deleted: "दिनचर्या हटाई गई।", loginError: "एडमिन लॉगिन विफल। ईमेल और पासवर्ड जाँचें।",
     notifications: "सूचनाएँ", noNotifications: "हाल में कोई बदलाव नहीं।", notificationAdded: "जोड़ा गया", notificationUpdated: "अपडेट किया गया", notificationDeleted: "हटाया गया",
     weekdayRoutinesCopied: "मौजूदा पशु दिनचर्याएँ बाकी कार्यदिवसों में जोड़ी गईं।",
     weekdayRoutinesMissingSource: "कुछ पशुओं की गुरुवार-रविवार की दिनचर्या नहीं मिली, इसलिए वे कॉपी नहीं हुए।",
@@ -801,6 +809,7 @@ async function translateNamesForStorage(entries) {
   const results = entries.map(entry => ({ translations: { ...entry.translations } }));
   const pending = [];
   const missingTargets = new Set();
+  let hasMissingTranslations = false;
 
   entries.forEach((entry, index) => {
     const name = entry.name.trim();
@@ -831,27 +840,34 @@ async function translateNamesForStorage(entries) {
     const translationsByName = new Map(names.map(name => [name, {}]));
     for (let offset = 0; offset < names.length; offset += 5) {
       const texts = names.slice(offset, offset + 5);
-      const response = await fetch("/api/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targets: [...missingTargets], texts })
-      });
-      if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
-      const result = await response.json();
-      for (const target of missingTargets) {
-        const translations = result.translationsByTarget?.[target];
-        if (!Array.isArray(translations) || translations.length !== texts.length ||
-            translations.some(text => typeof text !== "string" || !text.trim())) {
-          throw new Error(`Translation API returned invalid ${target} translations`);
-        }
-        texts.forEach((name, index) => {
-          translationsByName.get(name)[target] = translations[index];
+      try {
+        const response = await fetch("/api/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targets: [...missingTargets], texts })
         });
+        if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
+        const result = await response.json();
+        for (const target of missingTargets) {
+          const translations = result.translationsByTarget?.[target];
+          if (!Array.isArray(translations) || translations.length !== texts.length ||
+              translations.some(text => typeof text !== "string" || !text.trim())) {
+            throw new Error(`Translation API returned invalid ${target} translations`);
+          }
+          texts.forEach((name, index) => {
+            translationsByName.get(name)[target] = translations[index];
+          });
+        }
+      } catch (error) {
+        hasMissingTranslations = true;
+        console.error("Could not translate some animal or food names:", error);
       }
     }
 
     for (const entry of pending) {
-      results[entry.index].translations[entry.target] = translationsByName.get(entry.name)[entry.target];
+      const translation = translationsByName.get(entry.name)[entry.target];
+      if (translation) results[entry.index].translations[entry.target] = translation;
+      else hasMissingTranslations = true;
     }
   }
 
@@ -867,9 +883,17 @@ async function translateNamesForStorage(entries) {
     }
   });
   if (databaseReady && translationCacheRef && cloudUpdate) {
-    await cloudUpdate(translationCacheRef, cacheUpdates);
+    try {
+      await cloudUpdate(translationCacheRef, cacheUpdates);
+    } catch (error) {
+      hasMissingTranslations = true;
+      console.error("Could not save the shared name translation cache:", error);
+    }
   }
-  return results.map(result => result.translations);
+  return {
+    translations: results.map(result => result.translations),
+    hasMissingTranslations
+  };
 }
 
 function addFoodRow(item = {}) {
@@ -1208,7 +1232,7 @@ animalForm.addEventListener("submit", async event => {
   const editingWorkspaceId = selectedWorkspaceId;
   workspaceSelect.disabled = true;
   try {
-    const translations = await translateNamesForStorage([
+    const translated = await translateNamesForStorage([
       { name, group: "animalNames", translations: editorNameTranslations(animalNameInput) },
       ...items.map(item => ({ name: item.name, group: "foodNames", translations: item.translations }))
     ]);
@@ -1216,9 +1240,9 @@ animalForm.addEventListener("submit", async event => {
       showToast(t("unauthorized"));
       return;
     }
-    const animalTranslations = translations[0];
+    const animalTranslations = translated.translations[0];
     items.forEach((item, index) => {
-      item.translations = translations[index + 1];
+      item.translations = translated.translations[index + 1];
     });
     const wasEditing = Boolean(editingAnimalId);
     const dayAnimals = schedule[selectedDay].animals;
@@ -1229,7 +1253,10 @@ animalForm.addEventListener("submit", async event => {
       dayAnimals.push({ id: newId(), name, translations: animalTranslations, limit, items });
     }
     dialog.close();
-    await saveSchedule(wasEditing ? t("saved") : t("added"), {
+    const successMessage = translated.hasMissingTranslations
+      ? t("savedWithMissingTranslations")
+      : t(wasEditing ? "saved" : "added");
+    await saveSchedule(successMessage, {
       type: wasEditing ? "updated" : "added", name, day: selectedDay, meal: selectedMeal
     });
   } catch (error) {
