@@ -9,7 +9,11 @@ const languages = {
     chooseInstallPlatform: "Choose your device to see the install options.", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "Weekly feeding plan", plannerHint: "Choose a feeding time and day to see animals and food portions", morning: "Morning", afternoon: "Afternoon", feedingTime: "Feeding time", addAnimal: "Add animal",
     daysOfWeek: "Days of the week", animals: "animals", animal: "animal", dailyLimit: "Daily limit", dailyLimitSummary: "Each animal has its own daily limit.", grams: "g",
-    storageLabel: "Shared database:", syncLoading: "Connecting to shared feeding plan…", syncReady: "Live shared plan. Changes sync across devices.",
+    storageLabel: "Selected feeding plan:", syncLoading: "Connecting to feeding plan…", syncReady: "Live shared plan. Changes sync across devices.",
+    workspace: "Zoo / team", selectWorkspace: "Choose a feeding plan", createWorkspace: "Create sub-admin account",
+    workspaceName: "Zoo or team name", workspaceRequired: "Enter a zoo or team name for this account.",
+    workspaceSetupError: "Could not create this account's feeding plan. Check Firebase database rules and try again.",
+    accountCreated: "Sub-admin account and private feeding plan created.", noWorkspace: "No feeding plan found for this account.",
     syncOffline: "The shared database is unavailable. Showing this device's saved plan.", syncOfflineEmpty: "The shared database is unavailable and no plan is saved here. Connect online to load it.",
     syncDemo: "Firebase is not configured. Add your project settings to enable shared data and admin access.",
     syncError: "Could not connect to the shared database. Check the Firebase setup and try again.",
@@ -17,7 +21,7 @@ const languages = {
     animalNameLabel: "Animal name", animalPlaceholder: "e.g. Lemur", dailyLimitLabel: "Daily food limit (grams)",
     limitPlaceholder: "e.g. 700", limitHint: "The total daily limit set for this animal.", addItem: "Add item",
     cancel: "Cancel", save: "Save", close: "Close", adminLogin: "Admin login",
-    loginHint: "Sign in with the admin account configured for this app.", email: "Email", password: "Password",
+    loginHint: "Sign in, or create a sub-admin account with a separate feeding plan.", email: "Email", password: "Password",
     rememberLogin: "Keep me signed in on this device",
     showPassword: "Show password", hidePassword: "Hide password",
     signIn: "Sign in", signOut: "Sign out", edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
@@ -51,7 +55,11 @@ const languages = {
     chooseInstallPlatform: "ইনস্টল অপশন দেখতে আপনার ডিভাইস নির্বাচন করুন।", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "খাবারের সময় ও দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", morning: "সকাল", afternoon: "বিকাল", feedingTime: "খাবারের সময়", addAnimal: "প্রাণী যোগ করুন",
     daysOfWeek: "সপ্তাহের দিন", animals: "টি প্রাণী", animal: "টি প্রাণী", dailyLimit: "দৈনিক সীমা", dailyLimitSummary: "প্রতিটি প্রাণীর জন্য আলাদা দৈনিক সীমা নির্ধারিত।", grams: "গ্রাম",
-    storageLabel: "শেয়ার করা ডেটাবেস:", syncLoading: "শেয়ার করা খাবারের তালিকার সাথে সংযোগ হচ্ছে…", syncReady: "লাইভ শেয়ার করা তালিকা। পরিবর্তন সব ডিভাইসে সিঙ্ক হবে।",
+    storageLabel: "নির্বাচিত খাবারের তালিকা:", syncLoading: "খাবারের তালিকার সাথে সংযোগ হচ্ছে…", syncReady: "লাইভ শেয়ার করা তালিকা। পরিবর্তন সব ডিভাইসে সিঙ্ক হবে।",
+    workspace: "চিড়িয়াখানা / দল", selectWorkspace: "খাবারের তালিকা বেছে নিন", createWorkspace: "সাব-অ্যাডমিন অ্যাকাউন্ট তৈরি করুন",
+    workspaceName: "চিড়িয়াখানা বা দলের নাম", workspaceRequired: "এই অ্যাকাউন্টের জন্য চিড়িয়াখানা বা দলের নাম দিন।",
+    workspaceSetupError: "এই অ্যাকাউন্টের খাবারের তালিকা তৈরি হয়নি। Firebase database rules পরীক্ষা করে আবার চেষ্টা করুন।",
+    accountCreated: "সাব-অ্যাডমিন অ্যাকাউন্ট ও আলাদা খাবারের তালিকা তৈরি হয়েছে।", noWorkspace: "এই অ্যাকাউন্টের কোনো খাবারের তালিকা পাওয়া যায়নি।",
     syncOffline: "শেয়ার করা ডেটাবেসে সংযোগ নেই। এই ডিভাইসে সেভ থাকা তালিকা দেখানো হচ্ছে।", syncOfflineEmpty: "শেয়ার করা ডেটাবেসে সংযোগ নেই এবং এই ডিভাইসে তালিকা সেভ করা নেই। লোড করতে ইন্টারনেটে যুক্ত হন।",
     syncDemo: "Firebase সেটআপ করা নেই। শেয়ার করা ডেটা ও অ্যাডমিন অ্যাক্সেস চালু করতে প্রজেক্ট সেটিংস যোগ করুন।",
     syncError: "শেয়ার করা ডেটাবেসে সংযোগ করা যায়নি। Firebase সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
@@ -59,7 +67,7 @@ const languages = {
     animalNameLabel: "প্রাণীর নাম", animalPlaceholder: "যেমন: Lemur", dailyLimitLabel: "দৈনিক খাবারের সীমা (গ্রাম)",
     limitPlaceholder: "যেমন: 700", limitHint: "এটি প্রাণীটির জন্য নির্ধারিত দৈনিক মোট সীমা।", addItem: "আইটেম যোগ করুন",
     cancel: "বাতিল", save: "সেভ করুন", close: "বন্ধ করুন", adminLogin: "অ্যাডমিন লগইন",
-    loginHint: "এই অ্যাপের জন্য নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
+    loginHint: "লগইন করুন, অথবা আলাদা খাবারের তালিকাসহ সাব-অ্যাডমিন অ্যাকাউন্ট তৈরি করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
     rememberLogin: "এই ডিভাইসে লগইন রাখা",
     showPassword: "পাসওয়ার্ড দেখান", hidePassword: "পাসওয়ার্ড লুকান",
     signIn: "লগইন", signOut: "লগআউট", edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
@@ -104,7 +112,11 @@ const languages = {
     chooseInstallPlatform: "اختر جهازك لعرض خيارات التثبيت.", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر وقت الإطعام واليوم لعرض الحيوانات وكميات الطعام", morning: "الصباح", afternoon: "بعد الظهر", feedingTime: "وقت الإطعام", addAnimal: "إضافة حيوان",
     daysOfWeek: "أيام الأسبوع", animals: "حيوانات", animal: "حيوان", dailyLimit: "الحد اليومي", dailyLimitSummary: "لكل حيوان حد يومي خاص به.", grams: "غ",
-    storageLabel: "قاعدة البيانات المشتركة:", syncLoading: "جارٍ الاتصال بخطة الإطعام المشتركة…", syncReady: "الخطة المشتركة مباشرة. تتم مزامنة التغييرات بين الأجهزة.",
+    storageLabel: "خطة الإطعام المحددة:", syncLoading: "جارٍ الاتصال بخطة الإطعام…", syncReady: "الخطة المشتركة مباشرة. تتم مزامنة التغييرات بين الأجهزة.",
+    workspace: "حديقة الحيوان / الفريق", selectWorkspace: "اختر خطة إطعام", createWorkspace: "إنشاء حساب مسؤول فرعي",
+    workspaceName: "اسم الحديقة أو الفريق", workspaceRequired: "أدخل اسم الحديقة أو الفريق لهذا الحساب.",
+    workspaceSetupError: "تعذر إنشاء خطة الإطعام لهذا الحساب. تحقق من قواعد Firebase وحاول مجدداً.",
+    accountCreated: "تم إنشاء حساب المسؤول الفرعي وخطة الإطعام المنفصلة.", noWorkspace: "لم يتم العثور على خطة إطعام لهذا الحساب.",
     syncOffline: "قاعدة البيانات المشتركة غير متاحة. يتم عرض الخطة المحفوظة على هذا الجهاز.", syncOfflineEmpty: "قاعدة البيانات المشتركة غير متاحة ولا توجد خطة محفوظة على هذا الجهاز. اتصل بالإنترنت لتحميلها.",
     syncDemo: "لم يتم إعداد Firebase. أضف إعدادات المشروع لتفعيل البيانات المشتركة ووصول المسؤول.",
     syncError: "تعذر الاتصال بقاعدة البيانات المشتركة. تحقق من إعداد Firebase وحاول مرة أخرى.",
@@ -112,7 +124,7 @@ const languages = {
     animalNameLabel: "اسم الحيوان", animalPlaceholder: "مثال: ليمور", dailyLimitLabel: "الحد اليومي للطعام (غرام)",
     limitPlaceholder: "مثال: 700", limitHint: "إجمالي الحد اليومي المحدد لهذا الحيوان.", addItem: "إضافة صنف",
     cancel: "إلغاء", save: "حفظ", close: "إغلاق", adminLogin: "دخول المسؤول",
-    loginHint: "سجّل الدخول بحساب المسؤول المُعدّ لهذا التطبيق.", email: "البريد الإلكتروني", password: "كلمة المرور",
+    loginHint: "سجّل الدخول أو أنشئ حساب مسؤول فرعي بخطة إطعام منفصلة.", email: "البريد الإلكتروني", password: "كلمة المرور",
     rememberLogin: "إبقائي مسجّل الدخول على هذا الجهاز",
     showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور",
     signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
@@ -153,7 +165,11 @@ const languages = {
     chooseInstallPlatform: "इंस्टॉल विकल्प देखने के लिए अपना डिवाइस चुनें।", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए भोजन का समय और दिन चुनें", morning: "सुबह", afternoon: "दोपहर", feedingTime: "भोजन का समय", addAnimal: "पशु जोड़ें",
     daysOfWeek: "सप्ताह के दिन", animals: "पशु", animal: "पशु", dailyLimit: "दैनिक सीमा", dailyLimitSummary: "हर पशु की अपनी दैनिक सीमा है।", grams: "ग्रा",
-    storageLabel: "साझा डेटाबेस:", syncLoading: "साझा भोजन योजना से जुड़ रहे हैं…", syncReady: "लाइव साझा योजना। बदलाव सभी डिवाइस पर सिंक होंगे।",
+    storageLabel: "चुनी गई भोजन योजना:", syncLoading: "भोजन योजना से जुड़ रहे हैं…", syncReady: "लाइव साझा योजना। बदलाव सभी डिवाइस पर सिंक होंगे।",
+    workspace: "चिड़ियाघर / टीम", selectWorkspace: "भोजन योजना चुनें", createWorkspace: "सब-एडमिन खाता बनाएँ",
+    workspaceName: "चिड़ियाघर या टीम का नाम", workspaceRequired: "इस खाते के लिए चिड़ियाघर या टीम का नाम दर्ज करें।",
+    workspaceSetupError: "इस खाते की भोजन योजना नहीं बन सकी। Firebase database rules जाँचें और फिर प्रयास करें।",
+    accountCreated: "सब-एडमिन खाता और अलग भोजन योजना बनाई गई।", noWorkspace: "इस खाते के लिए भोजन योजना नहीं मिली।",
     syncOffline: "साझा डेटाबेस उपलब्ध नहीं है। इस डिवाइस पर सहेजी गई योजना दिखाई जा रही है।", syncOfflineEmpty: "साझा डेटाबेस उपलब्ध नहीं है और इस डिवाइस पर कोई योजना सहेजी नहीं गई। इसे लोड करने के लिए इंटरनेट से जुड़ें।",
     syncDemo: "Firebase कॉन्फ़िगर नहीं है। साझा डेटा और एडमिन पहुँच के लिए प्रोजेक्ट सेटिंग जोड़ें।",
     syncError: "साझा डेटाबेस से कनेक्ट नहीं हो सका। Firebase सेटअप जाँचें और फिर प्रयास करें।",
@@ -161,7 +177,7 @@ const languages = {
     animalNameLabel: "पशु का नाम", animalPlaceholder: "उदा. लेमूर", dailyLimitLabel: "दैनिक भोजन सीमा (ग्राम)",
     limitPlaceholder: "उदा. 700", limitHint: "इस पशु के लिए निर्धारित कुल दैनिक सीमा।", addItem: "सामग्री जोड़ें",
     cancel: "रद्द करें", save: "सहेजें", close: "बंद करें", adminLogin: "एडमिन लॉगिन",
-    loginHint: "इस ऐप के लिए कॉन्फ़िगर किए गए एडमिन खाते से साइन इन करें।", email: "ईमेल", password: "पासवर्ड",
+    loginHint: "साइन इन करें या अलग भोजन योजना वाला सब-एडमिन खाता बनाएँ।", email: "ईमेल", password: "पासवर्ड",
     rememberLogin: "इस डिवाइस पर मुझे साइन इन रखें",
     showPassword: "पासवर्ड दिखाएँ", hidePassword: "पासवर्ड छिपाएँ",
     signIn: "साइन इन", signOut: "साइन आउट", edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
@@ -256,10 +272,27 @@ const isValidSchedules = value => isValidSchedule(value) ||
 const normalizeSchedules = value => isValidSchedule(value)
   ? { morning: value, afternoon: clone(value) }
   : { morning: value.morning, afternoon: value.afternoon };
-const scheduleCacheKey = "animal-feeding-shared-schedule-v1";
+const LEGACY_WORKSPACE_ID = "kuwait-zoo";
+const workspaceScheduleCacheKey = workspaceId => `animal-feeding-schedule-v1:${workspaceId}`;
+function loadCachedWorkspaceChoices() {
+  try {
+    const stored = localStorage.getItem("animal-feeding-workspaces-v1");
+    const savedChoices = stored ? JSON.parse(stored) : [];
+    if (!Array.isArray(savedChoices)) return;
+    workspaceChoices = [
+      { id: LEGACY_WORKSPACE_ID, name: "Kuwait Zoo" },
+      ...savedChoices.filter(workspace => workspace && typeof workspace.id === "string" &&
+        /^[A-Za-z0-9_-]{1,128}$/.test(workspace.id) && workspace.id !== LEGACY_WORKSPACE_ID &&
+        typeof workspace.name === "string")
+    ];
+  } catch (error) {
+    console.error("Could not read the saved feeding plan list:", error);
+  }
+}
 function loadCachedSchedules() {
   try {
-    const stored = localStorage.getItem(scheduleCacheKey);
+    const stored = localStorage.getItem(workspaceScheduleCacheKey(selectedWorkspaceId)) ||
+      (selectedWorkspaceId === LEGACY_WORKSPACE_ID ? localStorage.getItem("animal-feeding-shared-schedule-v1") : null);
     if (!stored) return null;
     const value = JSON.parse(stored);
     return isValidSchedules(value) ? normalizeSchedules(value) : null;
@@ -270,7 +303,7 @@ function loadCachedSchedules() {
 }
 function cacheSchedules(value) {
   try {
-    localStorage.setItem(scheduleCacheKey, JSON.stringify(value));
+    localStorage.setItem(workspaceScheduleCacheKey(selectedWorkspaceId), JSON.stringify(value));
     return true;
   } catch (error) {
     console.error("Could not save the feeding plan for offline use:", error);
@@ -288,9 +321,23 @@ try {
   console.error("Could not read the saved language preference:", error);
 }
 if (!languages[language]) language = "en";
+let selectedWorkspaceId = LEGACY_WORKSPACE_ID;
+let workspaceChoices = [{ id: LEGACY_WORKSPACE_ID, name: "Kuwait Zoo" }];
+try {
+  const savedWorkspaceId = localStorage.getItem("animal-feeding-selected-workspace");
+  if (savedWorkspaceId && /^[A-Za-z0-9_-]{1,128}$/.test(savedWorkspaceId)) {
+    selectedWorkspaceId = savedWorkspaceId;
+  }
+} catch (error) {
+  console.error("Could not read the selected feeding plan:", error);
+}
+loadCachedWorkspaceChoices();
 const cachedSchedules = loadCachedSchedules();
 let schedules = cachedSchedules || makeSchedules();
 let hasCachedSchedule = Boolean(cachedSchedules);
+let currentUserId = null;
+let isOwner = false;
+let isSignUpMode = false;
 let selectedMeal = "morning";
 let schedule = schedules[selectedMeal];
 let lastSyncedSchedule = clone(schedules);
@@ -305,10 +352,19 @@ let syncMessageKey = "syncDemo";
 let databaseReady = false;
 let scheduleRef = null;
 let databaseRootRef = null;
+let workspaceDirectoryRef = null;
 let translationCacheRef = null;
 let scheduleEventsRef = null;
+let databaseInstance = null;
+let cloudRef = null;
+let databaseSdkApi = null;
+let schedulePath = "feedingSchedule";
+let scheduleEventsPath = "scheduleEvents";
+let unsubscribeSchedule = null;
+let unsubscribeScheduleEvents = null;
 let cloudUpdate = null;
 let cloudPush = null;
+let createAccount = null;
 let translationCacheReady = Promise.resolve();
 let notificationEvents = [];
 let knownNotificationIds = new Set();
@@ -337,6 +393,7 @@ const notificationButton = $("notificationButton");
 const notificationPanel = $("notificationPanel");
 const notificationList = $("notificationList");
 const themeToggle = $("themeToggle");
+const workspaceSelect = $("workspaceSelect");
 const installAppButton = $("installAppButton");
 const installInstructionsDialog = $("installInstructionsDialog");
 const installInstructionsText = $("installInstructionsText");
@@ -507,9 +564,63 @@ function setSyncMessage(key, isError = false) {
   $("syncMessage").textContent = t(key);
 }
 
+function canEditWorkspace() {
+  return isAdmin && (isOwner || currentUserId === selectedWorkspaceId);
+}
+
+function workspaceSchedulePath(workspaceId) {
+  return workspaceId === LEGACY_WORKSPACE_ID ? "feedingSchedule" : `workspaces/${workspaceId}/feedingSchedule`;
+}
+
+function workspaceEventsPath(workspaceId) {
+  return workspaceId === LEGACY_WORKSPACE_ID ? "scheduleEvents" : `workspaces/${workspaceId}/scheduleEvents`;
+}
+
+function renderWorkspaceChoices() {
+  workspaceSelect.innerHTML = workspaceChoices.map(workspace =>
+    `<option value="${escapeHtml(workspace.id)}">${escapeHtml(workspace.name)}</option>`
+  ).join("");
+  workspaceSelect.value = workspaceChoices.some(workspace => workspace.id === selectedWorkspaceId)
+    ? selectedWorkspaceId
+    : LEGACY_WORKSPACE_ID;
+}
+
+function setSelectedWorkspace(workspaceId) {
+  if (!workspaceChoices.some(workspace => workspace.id === workspaceId)) return;
+  if (dialog.open) dialog.close();
+  selectedWorkspaceId = workspaceId;
+  try {
+    localStorage.setItem("animal-feeding-selected-workspace", workspaceId);
+  } catch (error) {
+    console.error("Could not save the selected feeding plan:", error);
+  }
+  workspaceSelect.value = workspaceId;
+  schedulePath = workspaceSchedulePath(workspaceId);
+  scheduleEventsPath = workspaceEventsPath(workspaceId);
+  hasSharedSchedule = false;
+  const cached = loadCachedSchedules();
+  schedules = cached || makeSchedules();
+  hasCachedSchedule = Boolean(cached);
+  schedule = schedules[selectedMeal];
+  lastSyncedSchedule = clone(schedules);
+  notificationEvents = [];
+  knownNotificationIds = new Set();
+  hasLoadedNotifications = false;
+  if (unsubscribeSchedule) unsubscribeSchedule();
+  if (unsubscribeScheduleEvents) unsubscribeScheduleEvents();
+  if (databaseReady) {
+    attachScheduleListener();
+    attachScheduleEventsListener();
+  } else {
+    render();
+  }
+  updatePermissions();
+}
+
 function updatePermissions() {
-  $("addAnimalButton").hidden = !isAdmin;
-  $("addAnimalMobile").hidden = !isAdmin;
+  const canEdit = canEditWorkspace();
+  $("addAnimalButton").hidden = !canEdit;
+  $("addAnimalMobile").hidden = !canEdit;
   $("authButton").textContent = isAdmin ? t("signOut") : t("adminLogin");
   $("authButton").disabled = !databaseReady;
   render();
@@ -590,7 +701,7 @@ function render() {
   $("selectedDayTitle").textContent = `${dayName(selectedDay)} · ${formatNumber(animals.length)} ${animalCountLabel(animals.length)}`;
   $("dayTotal").textContent = animals.length ? messages.dailyLimitSummary : "";
   if (!animals.length) {
-    animalList.innerHTML = `<div class="empty-state"><span aria-hidden="true">🪹</span><p>${t("noRoutine")}</p>${isAdmin ? `<button class="button primary" type="button" data-action="add">＋ ${t("addAnimal")}</button>` : ""}</div>`;
+    animalList.innerHTML = `<div class="empty-state"><span aria-hidden="true">🪹</span><p>${t("noRoutine")}</p>${canEditWorkspace() ? `<button class="button primary" type="button" data-action="add">＋ ${t("addAnimal")}</button>` : ""}</div>`;
     return;
   }
   animalList.innerHTML = animals.map(animal => {
@@ -607,7 +718,7 @@ function render() {
           <div><h4 class="animal-name">${escapeHtml(localizedTerm("animalNames", animal.name, animal.translations))}</h4><div class="animal-meta">${dayName(selectedDay)} ${t(`${selectedMeal}Routine`)}</div></div>
         </div>
         <div class="animal-name-wrap"><span class="animal-limit">${t("limitLabel")} ${formatNumber(animal.limit)} ${messages.grams}</span>
-          ${isAdmin ? `<div class="card-actions">
+          ${canEditWorkspace() ? `<div class="card-actions">
             <button class="icon-button" type="button" data-action="edit" data-id="${escapeHtml(animal.id)}" aria-label="${escapeHtml(animal.name)} — ${t("edit")}">✎</button>
             <button class="icon-button delete" type="button" data-action="delete" data-id="${escapeHtml(animal.id)}" aria-label="${escapeHtml(animal.name)} — ${t("delete")}">×</button>
           </div>` : ""}
@@ -670,7 +781,7 @@ async function requestNameTranslations() {
       nameTranslationCache.set(key, { source: entry.name, group: entry.group, translations });
       cacheUpdates[key] = { source: entry.name, group: entry.group, translations };
     }
-    if (isAdmin && translationCacheRef && cloudUpdate) {
+    if (isOwner && translationCacheRef && cloudUpdate) {
       await cloudUpdate(translationCacheRef, cacheUpdates);
     }
     refreshEditorNames();
@@ -778,7 +889,7 @@ function addFoodRow(item = {}) {
 }
 
 function openEditor(animal = null) {
-  if (!isAdmin) return;
+  if (!canEditWorkspace()) return;
   editingAnimalId = animal?.id || null;
   $("dialogTitle").textContent = animal ? t("editTitle") : t("addTitle");
   $("dialogSubtitle").textContent = `${animal ? t("editFor") : t("createFor")} ${dayName(selectedDay)}`;
@@ -796,10 +907,14 @@ function openEditor(animal = null) {
 }
 
 async function saveSchedule(message, change) {
-  if (!isAdmin || !scheduleRef || !databaseRootRef || !scheduleEventsRef || !cloudUpdate || !cloudPush) return;
+  if (!canEditWorkspace() || !databaseRootRef || !scheduleEventsRef || !cloudUpdate || !cloudPush) return;
+  const savingWorkspaceId = selectedWorkspaceId;
+  const savingSchedulePath = schedulePath;
+  const savingEventsPath = scheduleEventsPath;
+  const updatedSchedules = clone(schedules);
+  updatedSchedules[selectedMeal] = clone(schedule);
   try {
-    schedules[selectedMeal] = schedule;
-    const eventRef = cloudPush(scheduleEventsRef);
+    const eventRef = cloudPush(cloudRef(databaseInstance, savingEventsPath));
     const event = {
       type: change.type,
       name: change.name,
@@ -807,31 +922,40 @@ async function saveSchedule(message, change) {
       meal: change.meal,
       createdAt: Date.now()
     };
-    const updates = { feedingSchedule: schedules, [`scheduleEvents/${eventRef.key}`]: event };
+    const updates = { [savingSchedulePath]: updatedSchedules, [`${savingEventsPath}/${eventRef.key}`]: event };
     const nextEvents = [...notificationEvents, { id: eventRef.key, ...event }]
       .sort((left, right) => left.createdAt - right.createdAt);
     nextEvents.slice(0, -50).forEach(oldEvent => {
-      updates[`scheduleEvents/${oldEvent.id}`] = null;
+      updates[`${savingEventsPath}/${oldEvent.id}`] = null;
     });
     await cloudUpdate(databaseRootRef, updates);
+    if (selectedWorkspaceId !== savingWorkspaceId) return;
+    schedules = updatedSchedules;
+    schedule = schedules[selectedMeal];
     lastSyncedSchedule = clone(schedules);
     hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
     render();
     showToast(message);
   } catch (error) {
     console.error("Could not save the shared feeding plan:", error);
-    schedules = clone(lastSyncedSchedule);
-    schedule = schedules[selectedMeal];
-    render();
+    if (selectedWorkspaceId === savingWorkspaceId) {
+      schedules = clone(lastSyncedSchedule);
+      schedule = schedules[selectedMeal];
+      render();
+    }
     showToast(t("saveError"));
   }
 }
 
 async function copyMissingWeekdayRoutines() {
-  if (!isAdmin || !databaseReady || !hasSharedSchedule || isSaving || isCopyingWeekdayRoutines ||
+  if (!isOwner || selectedWorkspaceId !== LEGACY_WORKSPACE_ID || !databaseReady ||
+      !hasSharedSchedule || isSaving || isCopyingWeekdayRoutines ||
       !databaseRootRef || !scheduleEventsRef || !cloudUpdate || !cloudPush) return;
 
   isCopyingWeekdayRoutines = true;
+  const copyingWorkspaceId = selectedWorkspaceId;
+  const copyingSchedulePath = schedulePath;
+  const copyingEventsPath = scheduleEventsPath;
   try {
     const updatedSchedules = clone(schedules);
     const copiedByDayMeal = new Map();
@@ -879,11 +1003,11 @@ async function copyMissingWeekdayRoutines() {
       return;
     }
 
-    const updates = { feedingSchedule: updatedSchedules };
+    const updates = { [copyingSchedulePath]: updatedSchedules };
     const newEvents = [];
     for (const [key, count] of copiedByDayMeal) {
       const [meal, day] = key.split("|");
-      const eventRef = cloudPush(scheduleEventsRef);
+      const eventRef = cloudPush(cloudRef(databaseInstance, copyingEventsPath));
       const event = {
         type: "added",
         name: `${count} animal routines`,
@@ -891,18 +1015,19 @@ async function copyMissingWeekdayRoutines() {
         meal,
         createdAt: Date.now()
       };
-      updates[`scheduleEvents/${eventRef.key}`] = event;
+      updates[`${copyingEventsPath}/${eventRef.key}`] = event;
       newEvents.push({ id: eventRef.key, ...event });
     }
     const nextEvents = [...notificationEvents, ...newEvents]
       .sort((left, right) => left.createdAt - right.createdAt);
     nextEvents.slice(0, -50).forEach(oldEvent => {
-      updates[`scheduleEvents/${oldEvent.id}`] = null;
+      updates[`${copyingEventsPath}/${oldEvent.id}`] = null;
     });
 
     schedules = updatedSchedules;
     schedule = schedules[selectedMeal];
     await cloudUpdate(databaseRootRef, updates);
+    if (selectedWorkspaceId !== copyingWorkspaceId) return;
     lastSyncedSchedule = clone(schedules);
     hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
     render();
@@ -911,9 +1036,11 @@ async function copyMissingWeekdayRoutines() {
       : `${formatNumber(copiedCount)} ${t("weekdayRoutinesCopied")}`);
   } catch (error) {
     console.error("Could not copy existing routines into missing weekdays:", error);
-    schedules = clone(lastSyncedSchedule);
-    schedule = schedules[selectedMeal];
-    render();
+    if (selectedWorkspaceId === copyingWorkspaceId) {
+      schedules = clone(lastSyncedSchedule);
+      schedule = schedules[selectedMeal];
+      render();
+    }
     showToast(t("saveError"));
   } finally {
     isCopyingWeekdayRoutines = false;
@@ -1005,7 +1132,7 @@ animalList.addEventListener("click", event => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
   if (button.dataset.action === "add") return openEditor();
-  if (!isAdmin) return;
+  if (!canEditWorkspace()) return;
   const animal = schedule[selectedDay].animals.find(item => item.id === button.dataset.id);
   if (button.dataset.action === "edit" && animal) return openEditor(animal);
   if (button.dataset.action === "delete" && animal && window.confirm(`${t("deleteConfirm")} “${animal.name}” — ${dayName(selectedDay)}?`)) {
@@ -1033,9 +1160,23 @@ $("cancelLoginButton").addEventListener("click", () => {
   loginDialog.close();
 });
 passwordToggle.addEventListener("click", () => setPasswordVisibility(passwordInput.type === "password"));
+function setAuthMode(signUpMode) {
+  isSignUpMode = signUpMode;
+  const workspaceNameInput = $("workspaceName");
+  $("workspaceNameLabel").hidden = !signUpMode;
+  workspaceNameInput.hidden = !signUpMode;
+  workspaceNameInput.required = signUpMode;
+  $("authSubmitButton").textContent = t(signUpMode ? "createWorkspace" : "signIn");
+  $("authModeToggle").textContent = t(signUpMode ? "signIn" : "createWorkspace");
+  $("authModeToggle").dataset.i18n = signUpMode ? "signIn" : "createWorkspace";
+  $("loginTitle").textContent = t(signUpMode ? "createWorkspace" : "adminLogin");
+  workspaceNameInput.value = "";
+  $("adminEmail").value = "";
+}
+$("authModeToggle").addEventListener("click", () => setAuthMode(!isSignUpMode));
 animalForm.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!isAdmin || isSaving || !animalForm.reportValidity()) return;
+  if (!canEditWorkspace() || isSaving || !animalForm.reportValidity()) return;
   const animalNameInput = $("animalName");
   const name = editorNameValue(animalNameInput);
   const limit = Number($("dailyLimit").value);
@@ -1064,11 +1205,17 @@ animalForm.addEventListener("submit", async event => {
   }
   isSaving = true;
   $("saveButton").disabled = true;
+  const editingWorkspaceId = selectedWorkspaceId;
+  workspaceSelect.disabled = true;
   try {
     const translations = await translateNamesForStorage([
       { name, group: "animalNames", translations: editorNameTranslations(animalNameInput) },
       ...items.map(item => ({ name: item.name, group: "foodNames", translations: item.translations }))
     ]);
+    if (selectedWorkspaceId !== editingWorkspaceId || !canEditWorkspace()) {
+      showToast(t("unauthorized"));
+      return;
+    }
     const animalTranslations = translations[0];
     items.forEach((item, index) => {
       item.translations = translations[index + 1];
@@ -1091,6 +1238,7 @@ animalForm.addEventListener("submit", async event => {
   } finally {
     isSaving = false;
     $("saveButton").disabled = false;
+    workspaceSelect.disabled = false;
   }
 });
 
@@ -1105,79 +1253,98 @@ $("authButton").addEventListener("click", async () => {
     return;
   }
   if (databaseReady) {
-    $("adminEmail").value = firebaseConfig.adminEmail;
+    setAuthMode(false);
     loginDialog.showModal();
   }
 });
+workspaceSelect.addEventListener("change", event => setSelectedWorkspace(event.target.value));
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
-  if (!databaseReady) return;
+  if (!databaseReady || !$("loginForm").reportValidity()) return;
+  let accountCreated = false;
   try {
     await setAuthPersistence(
       auth,
       $("rememberLogin").checked ? localAuthPersistence : sessionAuthPersistence
     );
-    await signIn(auth, $("adminEmail").value.trim(), $("adminPassword").value);
+    if (isSignUpMode) {
+      const workspaceName = $("workspaceName").value.trim();
+      if (!workspaceName) {
+        showToast(t("workspaceRequired"));
+        return;
+      }
+      const credential = await createAccount(auth, $("adminEmail").value.trim(), $("adminPassword").value);
+      accountCreated = true;
+      const workspaceId = credential.user.uid;
+      const createdSchedule = makeSchedules();
+      const createdAt = Date.now();
+      await cloudUpdate(databaseRootRef, {
+        [`workspaces/${workspaceId}`]: { createdAt, feedingSchedule: createdSchedule },
+        [`workspaceDirectory/${workspaceId}`]: { name: workspaceName, createdAt }
+      });
+      workspaceChoices = [
+        ...workspaceChoices.filter(workspace => workspace.id !== workspaceId),
+        { id: workspaceId, name: workspaceName }
+      ];
+      renderWorkspaceChoices();
+      setSelectedWorkspace(workspaceId);
+      showToast(t("accountCreated"));
+    } else {
+      await signIn(auth, $("adminEmail").value.trim(), $("adminPassword").value);
+    }
     await offerBrowserPasswordSave();
     loginDialog.close();
     $("loginForm").reset();
-    $("adminEmail").value = firebaseConfig.adminEmail;
+    setAuthMode(false);
     setPasswordVisibility(false);
   } catch (error) {
     console.error("Admin sign-in failed:", error);
-    showToast(t("loginError"));
+    showToast(accountCreated ? t("workspaceSetupError") : t("loginError"));
+    if (accountCreated) setAuthMode(false);
   }
 });
 
-async function connectFirebase() {
-  const requiredConfig = ["apiKey", "authDomain", "databaseURL", "projectId", "appId", "adminEmail"];
-  if (!requiredConfig.every(key => firebaseConfig[key])) {
-    setSyncMessage("syncDemo", true);
-    updatePermissions();
-    return;
-  }
-  try {
-    const [appSdk, databaseSdk, authSdk] = await Promise.all([
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js"),
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js")
-    ]);
-    const app = appSdk.initializeApp({
-      apiKey: firebaseConfig.apiKey,
-      authDomain: firebaseConfig.authDomain,
-      databaseURL: firebaseConfig.databaseURL,
-      projectId: firebaseConfig.projectId,
-      appId: firebaseConfig.appId
-    });
-    const database = databaseSdk.getDatabase(app);
-    auth = authSdk.getAuth(app);
-    signIn = authSdk.signInWithEmailAndPassword;
-    signOut = authSdk.signOut;
-    setAuthPersistence = authSdk.setPersistence;
-    localAuthPersistence = authSdk.browserLocalPersistence;
-    sessionAuthPersistence = authSdk.browserSessionPersistence;
-    databaseRootRef = databaseSdk.ref(database);
-    scheduleRef = databaseSdk.ref(database, "feedingSchedule");
-    translationCacheRef = databaseSdk.ref(database, "nameTranslations");
-    scheduleEventsRef = databaseSdk.ref(database, "scheduleEvents");
-    cloudUpdate = databaseSdk.update;
-    cloudPush = databaseSdk.push;
-    let resolveTranslationCache;
-    translationCacheReady = new Promise(resolve => {
-      resolveTranslationCache = resolve;
-    });
-    databaseReady = true;
-    setSyncMessage("syncLoading");
-    updatePermissions();
-    databaseSdk.onValue(translationCacheRef, snapshot => {
-      loadNameTranslationCache(snapshot.val());
-      resolveTranslationCache();
-      render();
-    }, error => {
-      console.error("Could not read the saved name translations:", error);
-      resolveTranslationCache();
-    });
-    databaseSdk.onValue(databaseSdk.query(scheduleEventsRef, databaseSdk.limitToLast(50)), snapshot => {
+function attachScheduleListener() {
+  if (unsubscribeSchedule) unsubscribeSchedule();
+  const listeningWorkspaceId = selectedWorkspaceId;
+  const listeningScheduleRef = cloudRef(databaseInstance, schedulePath);
+  scheduleRef = listeningScheduleRef;
+  unsubscribeSchedule = databaseSdkApi.onValue(scheduleRef, snapshot => {
+    if (selectedWorkspaceId !== listeningWorkspaceId) return;
+    const remoteSchedule = snapshot.val();
+    hasSharedSchedule = false;
+    if (remoteSchedule !== null) {
+      if (!isValidSchedules(remoteSchedule)) {
+        console.error("The selected feeding plan has an invalid format.");
+        setSyncMessage("syncError", true);
+        return;
+      }
+      schedules = normalizeSchedules(remoteSchedule);
+      hasSharedSchedule = true;
+    } else {
+      schedules = makeSchedules();
+    }
+    schedule = schedules[selectedMeal];
+    lastSyncedSchedule = clone(schedules);
+    hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
+    render();
+    setSyncMessage("syncReady");
+    void copyMissingWeekdayRoutines();
+  }, error => {
+    console.error("Could not read the selected feeding plan:", error);
+    setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
+  });
+}
+
+function attachScheduleEventsListener() {
+  if (unsubscribeScheduleEvents) unsubscribeScheduleEvents();
+  const listeningWorkspaceId = selectedWorkspaceId;
+  const listeningEventsRef = cloudRef(databaseInstance, scheduleEventsPath);
+  scheduleEventsRef = listeningEventsRef;
+  unsubscribeScheduleEvents = databaseSdkApi.onValue(
+    databaseSdkApi.query(listeningEventsRef, databaseSdkApi.limitToLast(50)),
+    snapshot => {
+      if (selectedWorkspaceId !== listeningWorkspaceId) return;
       const nextEvents = [];
       snapshot.forEach(child => {
         const value = child.val();
@@ -1185,7 +1352,8 @@ async function connectFirebase() {
             typeof value.name !== "string" || value.name.length > 60 ||
             !Number.isInteger(value.day) || value.day < 0 || value.day > 6 ||
             !["morning", "afternoon"].includes(value.meal) ||
-            !Number.isFinite(value.createdAt) || value.createdAt < 0 || value.createdAt >= 8640000000000000) return;
+            !Number.isFinite(value.createdAt) || value.createdAt < 0 ||
+            value.createdAt >= 8640000000000000) return;
         nextEvents.push({ id: child.key, ...value });
       });
       const nextIds = new Set(nextEvents.map(event => event.id));
@@ -1213,39 +1381,142 @@ async function connectFirebase() {
       notificationEvents = nextEvents.sort((left, right) => right.createdAt - left.createdAt);
       knownNotificationIds = nextIds;
       renderNotifications();
-    }, error => {
-      console.error("Could not read schedule change notifications:", error);
+    },
+    error => console.error("Could not read schedule change notifications:", error)
+  );
+}
+
+async function ensureWorkspaceForUser(user) {
+  if (isOwner || isSignUpMode || !user?.uid || !databaseSdkApi?.get) return;
+  try {
+    const workspaceRef = cloudRef(databaseInstance, `workspaces/${user.uid}`);
+    const directoryRef = cloudRef(databaseInstance, `workspaceDirectory/${user.uid}`);
+    const [workspaceSnapshot, directorySnapshot] = await Promise.all([
+      databaseSdkApi.get(workspaceRef),
+      databaseSdkApi.get(directoryRef)
+    ]);
+    const workspace = workspaceSnapshot.val();
+    const directory = directorySnapshot.val();
+    const updates = {};
+    if (!workspace || typeof workspace !== "object") {
+      updates[`workspaces/${user.uid}`] = { createdAt: Date.now(), feedingSchedule: makeSchedules() };
+    } else if (!workspace.feedingSchedule) {
+      updates[`workspaces/${user.uid}/feedingSchedule`] = makeSchedules();
+    }
+    if (!directory || typeof directory.name !== "string" || !directory.name.trim()) {
+      updates[`workspaceDirectory/${user.uid}`] = {
+        name: user.email?.split("@")[0] || t("workspace"),
+        createdAt: Date.now()
+      };
+    }
+    if (Object.keys(updates).length) await cloudUpdate(databaseRootRef, updates);
+  } catch (error) {
+    console.error("Could not initialize the signed-in user's feeding plan:", error);
+    showToast(t("workspaceSetupError"));
+  }
+}
+
+async function connectFirebase() {
+  const requiredConfig = ["apiKey", "authDomain", "databaseURL", "projectId", "appId", "adminEmail"];
+  if (!requiredConfig.every(key => firebaseConfig[key])) {
+    setSyncMessage("syncDemo", true);
+    updatePermissions();
+    return;
+  }
+  try {
+    const [appSdk, databaseSdk, authSdk] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js"),
+      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js")
+    ]);
+    const app = appSdk.initializeApp({
+      apiKey: firebaseConfig.apiKey,
+      authDomain: firebaseConfig.authDomain,
+      databaseURL: firebaseConfig.databaseURL,
+      projectId: firebaseConfig.projectId,
+      appId: firebaseConfig.appId
     });
+    const database = databaseSdk.getDatabase(app);
+    databaseInstance = database;
+    databaseSdkApi = databaseSdk;
+    cloudRef = databaseSdk.ref;
+    auth = authSdk.getAuth(app);
+    signIn = authSdk.signInWithEmailAndPassword;
+    createAccount = authSdk.createUserWithEmailAndPassword;
+    signOut = authSdk.signOut;
+    setAuthPersistence = authSdk.setPersistence;
+    localAuthPersistence = authSdk.browserLocalPersistence;
+    sessionAuthPersistence = authSdk.browserSessionPersistence;
+    databaseRootRef = databaseSdk.ref(database);
+    workspaceDirectoryRef = databaseSdk.ref(database, "workspaceDirectory");
+    translationCacheRef = databaseSdk.ref(database, "nameTranslations");
+    cloudUpdate = databaseSdk.update;
+    cloudPush = databaseSdk.push;
+    let resolveTranslationCache;
+    translationCacheReady = new Promise(resolve => {
+      resolveTranslationCache = resolve;
+    });
+    databaseReady = true;
+    setSyncMessage("syncLoading");
+    updatePermissions();
+    databaseSdk.onValue(translationCacheRef, snapshot => {
+      loadNameTranslationCache(snapshot.val());
+      resolveTranslationCache();
+      render();
+    }, error => {
+      console.error("Could not read the saved name translations:", error);
+      resolveTranslationCache();
+    });
+    databaseSdk.onValue(workspaceDirectoryRef, snapshot => {
+      const directory = snapshot.val();
+      const listed = directory && typeof directory === "object"
+        ? Object.entries(directory)
+          .filter(([id, value]) => /^[A-Za-z0-9_-]{1,128}$/.test(id) && value &&
+            typeof value.name === "string" && value.name.trim())
+          .map(([id, value]) => ({ id, name: value.name.trim().slice(0, 60) }))
+        : [];
+      workspaceChoices = [
+        { id: LEGACY_WORKSPACE_ID, name: "Kuwait Zoo" },
+        ...listed.filter(workspace => workspace.id !== LEGACY_WORKSPACE_ID)
+      ].sort((left, right) => left.id === LEGACY_WORKSPACE_ID ? -1 :
+        right.id === LEGACY_WORKSPACE_ID ? 1 : left.name.localeCompare(right.name));
+      if (currentUserId && !isOwner && !workspaceChoices.some(workspace => workspace.id === currentUserId)) {
+        workspaceChoices.push({ id: currentUserId, name: auth.currentUser?.email?.split("@")[0] || t("workspace") });
+      }
+      try {
+        localStorage.setItem("animal-feeding-workspaces-v1", JSON.stringify(
+          workspaceChoices.filter(workspace => workspace.id !== LEGACY_WORKSPACE_ID)
+        ));
+      } catch (error) {
+        console.error("Could not cache the feeding plan list:", error);
+      }
+      if (!workspaceChoices.some(workspace => workspace.id === selectedWorkspaceId) &&
+          !(currentUserId && selectedWorkspaceId === currentUserId)) {
+        setSelectedWorkspace(LEGACY_WORKSPACE_ID);
+      }
+      renderWorkspaceChoices();
+      if (currentUserId && !isOwner && selectedWorkspaceId !== currentUserId) {
+        setSelectedWorkspace(currentUserId);
+      }
+    }, error => console.error("Could not read available feeding plans:", error));
     authSdk.onAuthStateChanged(auth, user => {
-      isAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
-      if (user && !isAdmin) showToast(t("unauthorized"));
+      currentUserId = user?.uid || null;
+      isOwner = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
+      isAdmin = Boolean(user);
+      if (user && !isOwner) {
+        if (!workspaceChoices.some(workspace => workspace.id === user.uid)) {
+          workspaceChoices.push({ id: user.uid, name: user.email?.split("@")[0] || t("workspace") });
+        }
+        renderWorkspaceChoices();
+        setSelectedWorkspace(user.uid);
+        void ensureWorkspaceForUser(user);
+      }
       updatePermissions();
       void copyMissingWeekdayRoutines();
     });
-    databaseSdk.onValue(scheduleRef, snapshot => {
-      const remoteSchedule = snapshot.val();
-      hasSharedSchedule = false;
-      if (remoteSchedule !== null) {
-        if (!isValidSchedules(remoteSchedule)) {
-          console.error("The shared feeding plan has an invalid format.");
-          setSyncMessage("syncError", true);
-          return;
-        }
-        schedules = normalizeSchedules(remoteSchedule);
-        hasSharedSchedule = true;
-      } else {
-        schedules = makeSchedules();
-      }
-      schedule = schedules[selectedMeal];
-      lastSyncedSchedule = clone(schedules);
-      hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
-      render();
-      setSyncMessage("syncReady");
-      void copyMissingWeekdayRoutines();
-    }, error => {
-      console.error("Could not read the shared feeding plan:", error);
-      setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
-    });
+    renderWorkspaceChoices();
+    attachScheduleListener();
+    attachScheduleEventsListener();
   } catch (error) {
     console.error("Could not initialize Firebase:", error);
     setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);

@@ -1,6 +1,24 @@
 {
   "rules": {
     ".read": true,
-    ".write": "auth != null && auth.token.email == 'jamesmr283@gmail.com'"
+    "feedingSchedule": {
+      ".write": "auth != null && auth.token.email == 'jamesmr283@gmail.com'"
+    },
+    "scheduleEvents": {
+      ".write": "auth != null && auth.token.email == 'jamesmr283@gmail.com'"
+    },
+    "nameTranslations": {
+      ".write": "auth != null"
+    },
+    "workspaces": {
+      "$workspaceId": {
+        ".write": "auth != null && (auth.uid == $workspaceId || auth.token.email == 'jamesmr283@gmail.com')"
+      }
+    },
+    "workspaceDirectory": {
+      "$workspaceId": {
+        ".write": "auth != null && (auth.uid == $workspaceId || auth.token.email == 'jamesmr283@gmail.com')"
+      }
+    }
   }
 }
