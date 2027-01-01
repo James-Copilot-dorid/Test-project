@@ -673,6 +673,7 @@ function setLanguage(nextLanguage) {
       row.querySelector(".food-unit").setAttribute("aria-label", t("unit"));
       row.querySelector(".food-unit").options[0].textContent = t("grams");
       row.querySelector(".food-unit").options[1].textContent = t("pieces");
+      row.querySelector(".food-unit").options[2].textContent = "kg";
       row.querySelector(".food-remove").setAttribute("aria-label", t("removeItem"));
     });
   }
@@ -717,7 +718,8 @@ function render() {
     const foods = animal.items.length
       ? `<div class="food-list">${animal.items.map(item => {
           const foodName = localizedTerm("foodNames", item.name, item.translations);
-          return `<span class="food-chip"><span class="food-name">${escapeHtml(foodName)}</span><span class="food-qty">${formatNumber(item.qty)} ${item.unit === "g" ? messages.grams : messages.pieces}</span></span>`;
+          const unitLabel = item.unit === "kg" ? "kg" : item.unit === "pcs" ? messages.pieces : messages.grams;
+          return `<span class="food-chip"><span class="food-name">${escapeHtml(foodName)}</span><span class="food-qty">${formatNumber(item.qty)} ${unitLabel}</span></span>`;
         }).join("")}</div>`
       : `<div class="empty-food">${t("emptyFood")}</div>`;
     return `<article class="animal-card">
@@ -901,14 +903,14 @@ function addFoodRow(item = {}) {
   row.className = "food-row";
   row.innerHTML = `<input class="input food-name" maxlength="60" placeholder="${t("foodName")}" aria-label="${t("foodName")}" value="${escapeHtml(item.name || "")}">
     <input class="input food-qty-input" type="number" min="0.01" max="100000" step="any" placeholder="${t("quantity")}" aria-label="${t("quantity")}" value="${item.qty ?? ""}">
-    <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option></select>
+    <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option><option value="kg">kg</option></select>
     <button class="food-remove" type="button" aria-label="${t("removeItem")}">×</button>`;
   const foodName = row.querySelector(".food-name");
   foodName.dataset.sourceName = item.name || "";
   foodName.dataset.displayName = item.name || "";
   foodName.dataset.translations = JSON.stringify(item.translations || {});
   updateEditorName(foodName, "foodNames");
-  row.querySelector(".food-unit").value = item.unit === "pcs" ? "pcs" : "g";
+  row.querySelector(".food-unit").value = ["g", "pcs", "kg"].includes(item.unit) ? item.unit : "g";
   foodRows.append(row);
 }
 
