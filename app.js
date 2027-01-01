@@ -14,6 +14,8 @@ const languages = {
     workspaceName: "Zoo or team name", workspaceRequired: "Enter a zoo or team name for this account.",
     workspaceSetupError: "Could not create this account's feeding plan. Check Firebase database rules and try again.",
     accountCreated: "Sub-admin account and private feeding plan created.", noWorkspace: "No feeding plan found for this account.",
+    deleteWorkspace: "Delete project", deleteWorkspaceConfirm: "Delete this project and all of its feeding routines?",
+    workspaceDeleted: "Project deleted.", workspaceDeleteError: "Could not delete this project.",
     syncOffline: "The shared database is unavailable. Showing this device's saved plan.", syncOfflineEmpty: "The shared database is unavailable and no plan is saved here. Connect online to load it.",
     syncDemo: "Firebase is not configured. Add your project settings to enable shared data and admin access.",
     syncError: "Could not connect to the shared database. Check the Firebase setup and try again.",
@@ -62,6 +64,8 @@ const languages = {
     workspaceName: "চিড়িয়াখানা বা দলের নাম", workspaceRequired: "এই অ্যাকাউন্টের জন্য চিড়িয়াখানা বা দলের নাম দিন।",
     workspaceSetupError: "এই অ্যাকাউন্টের খাবারের তালিকা তৈরি হয়নি। Firebase database rules পরীক্ষা করে আবার চেষ্টা করুন।",
     accountCreated: "সাব-অ্যাডমিন অ্যাকাউন্ট ও আলাদা খাবারের তালিকা তৈরি হয়েছে।", noWorkspace: "এই অ্যাকাউন্টের কোনো খাবারের তালিকা পাওয়া যায়নি।",
+    deleteWorkspace: "প্রজেক্ট মুছুন", deleteWorkspaceConfirm: "এই প্রজেক্ট এবং এর সব খাবারের রুটিন মুছে ফেলবেন?",
+    workspaceDeleted: "প্রজেক্ট মুছে ফেলা হয়েছে।", workspaceDeleteError: "প্রজেক্ট মুছে ফেলা যায়নি।",
     syncOffline: "শেয়ার করা ডেটাবেসে সংযোগ নেই। এই ডিভাইসে সেভ থাকা তালিকা দেখানো হচ্ছে।", syncOfflineEmpty: "শেয়ার করা ডেটাবেসে সংযোগ নেই এবং এই ডিভাইসে তালিকা সেভ করা নেই। লোড করতে ইন্টারনেটে যুক্ত হন।",
     syncDemo: "Firebase সেটআপ করা নেই। শেয়ার করা ডেটা ও অ্যাডমিন অ্যাক্সেস চালু করতে প্রজেক্ট সেটিংস যোগ করুন।",
     syncError: "শেয়ার করা ডেটাবেসে সংযোগ করা যায়নি। Firebase সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
@@ -121,6 +125,8 @@ const languages = {
     workspaceName: "اسم الحديقة أو الفريق", workspaceRequired: "أدخل اسم الحديقة أو الفريق لهذا الحساب.",
     workspaceSetupError: "تعذر إنشاء خطة الإطعام لهذا الحساب. تحقق من قواعد Firebase وحاول مجدداً.",
     accountCreated: "تم إنشاء حساب المسؤول الفرعي وخطة الإطعام المنفصلة.", noWorkspace: "لم يتم العثور على خطة إطعام لهذا الحساب.",
+    deleteWorkspace: "حذف المشروع", deleteWorkspaceConfirm: "هل تريد حذف هذا المشروع وجميع خطط الإطعام الخاصة به؟",
+    workspaceDeleted: "تم حذف المشروع.", workspaceDeleteError: "تعذر حذف المشروع.",
     syncOffline: "قاعدة البيانات المشتركة غير متاحة. يتم عرض الخطة المحفوظة على هذا الجهاز.", syncOfflineEmpty: "قاعدة البيانات المشتركة غير متاحة ولا توجد خطة محفوظة على هذا الجهاز. اتصل بالإنترنت لتحميلها.",
     syncDemo: "لم يتم إعداد Firebase. أضف إعدادات المشروع لتفعيل البيانات المشتركة ووصول المسؤول.",
     syncError: "تعذر الاتصال بقاعدة البيانات المشتركة. تحقق من إعداد Firebase وحاول مرة أخرى.",
@@ -176,6 +182,8 @@ const languages = {
     workspaceName: "चिड़ियाघर या टीम का नाम", workspaceRequired: "इस खाते के लिए चिड़ियाघर या टीम का नाम दर्ज करें।",
     workspaceSetupError: "इस खाते की भोजन योजना नहीं बन सकी। Firebase database rules जाँचें और फिर प्रयास करें।",
     accountCreated: "सब-एडमिन खाता और अलग भोजन योजना बनाई गई।", noWorkspace: "इस खाते के लिए भोजन योजना नहीं मिली।",
+    deleteWorkspace: "प्रोजेक्ट हटाएँ", deleteWorkspaceConfirm: "इस प्रोजेक्ट और इसकी सभी भोजन दिनचर्याएँ हटाएँ?",
+    workspaceDeleted: "प्रोजेक्ट हटाया गया।", workspaceDeleteError: "प्रोजेक्ट हटाया नहीं जा सका।",
     syncOffline: "साझा डेटाबेस उपलब्ध नहीं है। इस डिवाइस पर सहेजी गई योजना दिखाई जा रही है।", syncOfflineEmpty: "साझा डेटाबेस उपलब्ध नहीं है और इस डिवाइस पर कोई योजना सहेजी नहीं गई। इसे लोड करने के लिए इंटरनेट से जुड़ें।",
     syncDemo: "Firebase कॉन्फ़िगर नहीं है। साझा डेटा और एडमिन पहुँच के लिए प्रोजेक्ट सेटिंग जोड़ें।",
     syncError: "साझा डेटाबेस से कनेक्ट नहीं हो सका। Firebase सेटअप जाँचें और फिर प्रयास करें।",
@@ -629,6 +637,8 @@ function updatePermissions() {
   const canEdit = canEditWorkspace();
   $("addAnimalButton").hidden = !canEdit;
   $("addAnimalMobile").hidden = !canEdit;
+  $("deleteWorkspaceButton").hidden = !isOwner ||
+    selectedWorkspaceId === LEGACY_WORKSPACE_ID || !databaseReady;
   $("authButton").textContent = isAdmin ? t("signOut") : t("adminLogin");
   $("authButton").disabled = !databaseReady;
   render();
@@ -1287,6 +1297,36 @@ $("authButton").addEventListener("click", async () => {
   }
 });
 workspaceSelect.addEventListener("change", event => setSelectedWorkspace(event.target.value));
+$("deleteWorkspaceButton").addEventListener("click", async () => {
+  if (!isOwner || selectedWorkspaceId === LEGACY_WORKSPACE_ID || !databaseReady ||
+      !databaseRootRef || !cloudUpdate) return;
+  const workspace = workspaceChoices.find(item => item.id === selectedWorkspaceId);
+  if (!workspace) return;
+  if (!window.confirm(`${t("deleteWorkspaceConfirm")} “${workspace.name}”`)) return;
+
+  const workspaceId = selectedWorkspaceId;
+  try {
+    await cloudUpdate(databaseRootRef, {
+      [`workspaces/${workspaceId}`]: null,
+      [`workspaceDirectory/${workspaceId}`]: null
+    });
+    workspaceChoices = workspaceChoices.filter(item => item.id !== workspaceId);
+    try {
+      localStorage.setItem("animal-feeding-workspaces-v1", JSON.stringify(
+        workspaceChoices.filter(item => item.id !== LEGACY_WORKSPACE_ID)
+      ));
+      localStorage.removeItem(workspaceScheduleCacheKey(workspaceId));
+    } catch (error) {
+      console.error("Could not update the cached workspace list:", error);
+    }
+    renderWorkspaceChoices();
+    setSelectedWorkspace(LEGACY_WORKSPACE_ID);
+    showToast(t("workspaceDeleted"));
+  } catch (error) {
+    console.error("Could not delete the selected project:", error);
+    showToast(t("workspaceDeleteError"));
+  }
+});
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   if (!databaseReady || !$("loginForm").reportValidity()) return;

@@ -295,6 +295,18 @@
       background: #e1ebff;
     }
     .planner-head-actions { display: flex; align-items: center; gap: 10px; }
+    .workspace-actions { display: flex; align-items: flex-end; gap: 7px; }
+    .workspace-delete-button {
+      min-height: 38px;
+      color: #a33c32;
+      border-color: #efc8c2;
+      background: #fff5f3;
+    }
+    :root[data-theme="dark"] .workspace-delete-button {
+      color: #ffc1b8;
+      border-color: #70433e;
+      background: #412e30;
+    }
     .workspace-picker { display: grid; gap: 3px; color: #536780; font-size: 10px; font-weight: 750; }
     .workspace-picker select {
       width: min(220px, 30vw);
@@ -757,6 +769,7 @@
       .planner-head h2 { font-size: 17px; }
       .planner-head p { max-width: 220px; }
       .planner-head-actions { align-items: flex-end; flex-direction: column; gap: 7px; }
+      .workspace-actions { width: 100%; align-items: flex-end; }
       .workspace-picker { width: 100%; }
       .workspace-picker select { width: min(190px, 42vw); min-height: 34px; font-size: 10px; }
       #addAnimalButton { display: none; }
@@ -892,9 +905,12 @@
             <p data-i18n="plannerHint">Choose a day to see animals and food portions</p>
           </div>
           <div class="planner-head-actions">
-            <label class="workspace-picker"><span data-i18n="workspace">Zoo / team</span>
-              <select id="workspaceSelect" aria-label="Choose a feeding plan" data-i18n-aria="selectWorkspace"></select>
-            </label>
+            <div class="workspace-actions">
+              <label class="workspace-picker"><span data-i18n="workspace">Zoo / team</span>
+                <select id="workspaceSelect" aria-label="Choose a feeding plan" data-i18n-aria="selectWorkspace"></select>
+              </label>
+              <button class="button small workspace-delete-button" id="deleteWorkspaceButton" type="button" data-i18n="deleteWorkspace" hidden>Delete project</button>
+            </div>
             <button class="button primary" id="addAnimalButton" type="button"><span aria-hidden="true">＋</span><span data-i18n="addAnimal">Add animal</span></button>
           </div>
         </div>
@@ -987,6 +1003,6 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=11"></script>
+  <script type="module" src="app.js?v=12"></script>
 </body>
 </html>
