@@ -1356,12 +1356,18 @@ $("loginForm").addEventListener("submit", async event => {
       const workspaceId = credential.user.uid;
       const createdAt = Date.now();
       const workspaceRef = cloudRef(databaseInstance, `workspaces/${workspaceId}`);
-      const workspaceSnapshot = await databaseSdkApi.get(workspaceRef);
+      const directoryRef = cloudRef(databaseInstance, `workspaceDirectory/${workspaceId}`);
+      const [workspaceSnapshot, directorySnapshot] = await Promise.all([
+        databaseSdkApi.get(workspaceRef),
+        databaseSdkApi.get(directoryRef)
+      ]);
       const workspace = workspaceSnapshot.val();
+      const directory = directorySnapshot.val();
       const updates = {
         [`workspaceDirectory/${workspaceId}`]: { name: workspaceName, createdAt }
       };
-      if (!workspace || typeof workspace !== "object" || !workspace.feedingSchedule) {
+      if (!directory || typeof directory !== "object" ||
+          !workspace || typeof workspace !== "object" || !workspace.feedingSchedule) {
         updates[`workspaces/${workspaceId}/feedingSchedule`] = makeSchedules();
       }
       if (!workspace || typeof workspace !== "object") {
@@ -1484,7 +1490,14 @@ async function ensureWorkspaceForUser(user) {
     const workspace = workspaceSnapshot.val();
     const directory = directorySnapshot.val();
     const updates = {};
-    if (!workspace || typeof workspace !== "object") {
+    if (!directory || typeof directory !== "object") {
+      updates[`workspaces/${user.uid}/feedingSchedule`] = makeSchedules();
+      try {
+        localStorage.removeItem(workspaceScheduleCacheKey(user.uid));
+      } catch (error) {
+        console.error("Could not clear the removed workspace cache:", error);
+      }
+    } else if (!workspace || typeof workspace !== "object") {
       updates[`workspaces/${user.uid}`] = { createdAt: Date.now(), feedingSchedule: makeSchedules() };
     } else if (!workspace.feedingSchedule) {
       updates[`workspaces/${user.uid}/feedingSchedule`] = makeSchedules();
@@ -1594,8 +1607,7 @@ async function connectFirebase() {
           workspaceChoices.push({ id: user.uid, name: user.email?.split("@")[0] || t("workspace") });
         }
         renderWorkspaceChoices();
-        setSelectedWorkspace(user.uid);
-        void ensureWorkspaceForUser(user);
+        void ensureWorkspaceForUser(user).then(() => setSelectedWorkspace(user.uid));
       }
       updatePermissions();
       void copyMissingWeekdayRoutines();

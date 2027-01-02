@@ -33,3 +33,10 @@ test("sub-admin workspace initialization does not depend on signup mode", () => 
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.match(app, /if \(isOwner \|\| !user\?\.uid \|\| !databaseSdkApi\?\.get\) return/);
 });
+
+test("missing directory resets a stale sub-admin workspace to blank", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /if \(!directory \|\| typeof directory !== "object"\)/);
+  assert.match(app, /localStorage\.removeItem\(workspaceScheduleCacheKey\(user\.uid\)\)/);
+  assert.match(app, /workspaces\/\$\{user\.uid\}\/feedingSchedule/);
+});
