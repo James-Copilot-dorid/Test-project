@@ -13,6 +13,7 @@ const languages = {
     workspace: "Zoo / team", selectWorkspace: "Choose a feeding plan", createWorkspace: "Create sub-admin account",
     workspaceName: "Zoo or team name", workspaceRequired: "Enter a zoo or team name for this account.",
     workspaceSetupError: "Could not create this account's feeding plan. Check Firebase database rules and try again.",
+    workspaceConnectionError: "Could not initialize this sub-admin plan. Check the workspace database rules; the main admin plan was not loaded.",
     accountCreated: "Sub-admin account and private feeding plan created.", noWorkspace: "No feeding plan found for this account.",
     deleteWorkspace: "Delete project", deleteWorkspaceConfirm: "Delete this project and all of its feeding routines?",
     workspaceDeleted: "Project deleted.", workspaceDeleteError: "Could not delete this project.",
@@ -63,6 +64,7 @@ const languages = {
     workspace: "চিড়িয়াখানা / দল", selectWorkspace: "খাবারের তালিকা বেছে নিন", createWorkspace: "সাব-অ্যাডমিন অ্যাকাউন্ট তৈরি করুন",
     workspaceName: "চিড়িয়াখানা বা দলের নাম", workspaceRequired: "এই অ্যাকাউন্টের জন্য চিড়িয়াখানা বা দলের নাম দিন।",
     workspaceSetupError: "এই অ্যাকাউন্টের খাবারের তালিকা তৈরি হয়নি। Firebase database rules পরীক্ষা করে আবার চেষ্টা করুন।",
+    workspaceConnectionError: "এই সাব-অ্যাডমিনের তালিকা চালু করা যায়নি। Workspace database rules পরীক্ষা করুন; মূল অ্যাডমিনের তালিকা লোড করা হয়নি।",
     accountCreated: "সাব-অ্যাডমিন অ্যাকাউন্ট ও আলাদা খাবারের তালিকা তৈরি হয়েছে।", noWorkspace: "এই অ্যাকাউন্টের কোনো খাবারের তালিকা পাওয়া যায়নি।",
     deleteWorkspace: "প্রজেক্ট মুছুন", deleteWorkspaceConfirm: "এই প্রজেক্ট এবং এর সব খাবারের রুটিন মুছে ফেলবেন?",
     workspaceDeleted: "প্রজেক্ট মুছে ফেলা হয়েছে।", workspaceDeleteError: "প্রজেক্ট মুছে ফেলা যায়নি।",
@@ -124,6 +126,7 @@ const languages = {
     workspace: "حديقة الحيوان / الفريق", selectWorkspace: "اختر خطة إطعام", createWorkspace: "إنشاء حساب مسؤول فرعي",
     workspaceName: "اسم الحديقة أو الفريق", workspaceRequired: "أدخل اسم الحديقة أو الفريق لهذا الحساب.",
     workspaceSetupError: "تعذر إنشاء خطة الإطعام لهذا الحساب. تحقق من قواعد Firebase وحاول مجدداً.",
+    workspaceConnectionError: "تعذر تهيئة خطة المسؤول الفرعي. تحقق من قواعد قاعدة البيانات؛ لم يتم تحميل خطة المسؤول الرئيسي.",
     accountCreated: "تم إنشاء حساب المسؤول الفرعي وخطة الإطعام المنفصلة.", noWorkspace: "لم يتم العثور على خطة إطعام لهذا الحساب.",
     deleteWorkspace: "حذف المشروع", deleteWorkspaceConfirm: "هل تريد حذف هذا المشروع وجميع خطط الإطعام الخاصة به؟",
     workspaceDeleted: "تم حذف المشروع.", workspaceDeleteError: "تعذر حذف المشروع.",
@@ -181,6 +184,7 @@ const languages = {
     workspace: "चिड़ियाघर / टीम", selectWorkspace: "भोजन योजना चुनें", createWorkspace: "सब-एडमिन खाता बनाएँ",
     workspaceName: "चिड़ियाघर या टीम का नाम", workspaceRequired: "इस खाते के लिए चिड़ियाघर या टीम का नाम दर्ज करें।",
     workspaceSetupError: "इस खाते की भोजन योजना नहीं बन सकी। Firebase database rules जाँचें और फिर प्रयास करें।",
+    workspaceConnectionError: "यह सब-एडमिन योजना शुरू नहीं हो सकी। Database rules जाँचें; मुख्य एडमिन योजना लोड नहीं की गई।",
     accountCreated: "सब-एडमिन खाता और अलग भोजन योजना बनाई गई।", noWorkspace: "इस खाते के लिए भोजन योजना नहीं मिली।",
     deleteWorkspace: "प्रोजेक्ट हटाएँ", deleteWorkspaceConfirm: "इस प्रोजेक्ट और इसकी सभी भोजन दिनचर्याएँ हटाएँ?",
     workspaceDeleted: "प्रोजेक्ट हटाया गया।", workspaceDeleteError: "प्रोजेक्ट हटाया नहीं जा सका।",
@@ -1370,7 +1374,7 @@ $("loginForm").addEventListener("submit", async event => {
         [`workspaceDirectory/${workspaceId}`]: { name: workspaceName, createdAt }
       };
       if (!directory || typeof directory !== "object" ||
-          !workspace || typeof workspace !== "object" || !workspace.feedingSchedule) {
+          !workspace || typeof workspace !== "object" || !isValidSchedules(workspace.feedingSchedule)) {
         updates[`workspaces/${workspaceId}/feedingSchedule`] = makeSchedules();
       }
       if (!workspace || typeof workspace !== "object") {
@@ -1483,7 +1487,7 @@ function attachScheduleEventsListener() {
 }
 
 async function ensureWorkspaceForUser(user) {
-  if (isOwner || isSignUpMode || !user?.uid || !databaseSdkApi?.get) return;
+  if (isOwner || isSignUpMode || !user?.uid || !databaseSdkApi?.get) return false;
   try {
     const workspaceRef = cloudRef(databaseInstance, `workspaces/${user.uid}`);
     const directoryRef = cloudRef(databaseInstance, `workspaceDirectory/${user.uid}`);
@@ -1494,7 +1498,8 @@ async function ensureWorkspaceForUser(user) {
     const workspace = workspaceSnapshot.val();
     const directory = directorySnapshot.val();
     const updates = {};
-    if (!directory || typeof directory !== "object") {
+    const workspaceWasDeleted = !directory || typeof directory !== "object";
+    if (workspaceWasDeleted) {
       updates[`workspaces/${user.uid}/feedingSchedule`] = makeSchedules();
       try {
         localStorage.removeItem(workspaceScheduleCacheKey(user.uid));
@@ -1503,8 +1508,13 @@ async function ensureWorkspaceForUser(user) {
       }
     } else if (!workspace || typeof workspace !== "object") {
       updates[`workspaces/${user.uid}`] = { createdAt: Date.now(), feedingSchedule: makeSchedules() };
-    } else if (!workspace.feedingSchedule) {
+    } else if (!isValidSchedules(workspace.feedingSchedule)) {
       updates[`workspaces/${user.uid}/feedingSchedule`] = makeSchedules();
+      try {
+        localStorage.removeItem(workspaceScheduleCacheKey(user.uid));
+      } catch (error) {
+        console.error("Could not clear the invalid workspace cache:", error);
+      }
     }
     if (!directory || typeof directory.name !== "string" || !directory.name.trim()) {
       updates[`workspaceDirectory/${user.uid}`] = {
@@ -1513,9 +1523,10 @@ async function ensureWorkspaceForUser(user) {
       };
     }
     if (Object.keys(updates).length) await cloudUpdate(databaseRootRef, updates);
+    return true;
   } catch (error) {
     console.error("Could not initialize the signed-in user's feeding plan:", error);
-    showToast(t("workspaceSetupError"));
+    return false;
   }
 }
 
@@ -1632,8 +1643,13 @@ async function connectFirebase() {
         renderWorkspaceChoices();
         setSyncMessage("syncLoading");
         updatePermissions();
-        void ensureWorkspaceForUser(user).then(() => {
+        void ensureWorkspaceForUser(user).then(initialized => {
           if (currentUserId !== user.uid) return;
+          if (!initialized) {
+            setSyncMessage("workspaceConnectionError", true);
+            showToast(t("workspaceSetupError"));
+            return;
+          }
           workspaceInitializationComplete = true;
           setSelectedWorkspace(user.uid);
         });

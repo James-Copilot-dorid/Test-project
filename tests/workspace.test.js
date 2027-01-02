@@ -36,7 +36,7 @@ test("signup flow defers background workspace initialization", () => {
 
 test("missing directory resets a stale sub-admin workspace to blank", () => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  assert.match(app, /if \(!directory \|\| typeof directory !== "object"\)/);
+  assert.match(app, /workspaceWasDeleted = !directory \|\| typeof directory !== "object"/);
   assert.match(app, /localStorage\.removeItem\(workspaceScheduleCacheKey\(user\.uid\)\)/);
   assert.match(app, /workspaces\/\$\{user\.uid\}\/feedingSchedule/);
 });
@@ -46,4 +46,11 @@ test("schedule listeners wait for auth and workspace initialization", () => {
   assert.match(app, /databaseReady && authStateResolved/);
   assert.match(app, /if \(user && isSignUpMode\)[\s\S]*?return;/);
   assert.doesNotMatch(app.slice(app.indexOf("async function connectFirebase")), /attachScheduleListener\(\);/);
+});
+
+test("sub-admin login repairs invalid workspace schedules and blocks listener on failure", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /!isValidSchedules\(workspace\.feedingSchedule\)/);
+  assert.match(app, /return false;[\s\S]*Could not initialize the signed-in user's feeding plan/);
+  assert.match(app, /if \(!initialized\)[\s\S]*?workspaceConnectionError[\s\S]*?return;/);
 });
