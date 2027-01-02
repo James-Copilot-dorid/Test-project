@@ -625,6 +625,7 @@ function setSelectedWorkspace(workspaceId) {
   if (unsubscribeSchedule) unsubscribeSchedule();
   if (unsubscribeScheduleEvents) unsubscribeScheduleEvents();
   if (databaseReady) {
+    setSyncMessage("syncLoading");
     attachScheduleListener();
     attachScheduleEventsListener();
   } else {
@@ -1342,15 +1343,31 @@ $("loginForm").addEventListener("submit", async event => {
         showToast(t("workspaceRequired"));
         return;
       }
-      const credential = await createAccount(auth, $("adminEmail").value.trim(), $("adminPassword").value);
+      const email = $("adminEmail").value.trim();
+      const password = $("adminPassword").value;
+      let credential;
+      try {
+        credential = await createAccount(auth, email, password);
+      } catch (error) {
+        if (error?.code !== "auth/email-already-in-use") throw error;
+        credential = { user: (await signIn(auth, email, password)).user };
+      }
       accountCreated = true;
       const workspaceId = credential.user.uid;
-      const createdSchedule = makeSchedules();
       const createdAt = Date.now();
-      await cloudUpdate(databaseRootRef, {
-        [`workspaces/${workspaceId}`]: { createdAt, feedingSchedule: createdSchedule },
+      const workspaceRef = cloudRef(databaseInstance, `workspaces/${workspaceId}`);
+      const workspaceSnapshot = await databaseSdkApi.get(workspaceRef);
+      const workspace = workspaceSnapshot.val();
+      const updates = {
         [`workspaceDirectory/${workspaceId}`]: { name: workspaceName, createdAt }
-      });
+      };
+      if (!workspace || typeof workspace !== "object" || !workspace.feedingSchedule) {
+        updates[`workspaces/${workspaceId}/feedingSchedule`] = makeSchedules();
+      }
+      if (!workspace || typeof workspace !== "object") {
+        updates[`workspaces/${workspaceId}/createdAt`] = createdAt;
+      }
+      await cloudUpdate(databaseRootRef, updates);
       workspaceChoices = [
         ...workspaceChoices.filter(workspace => workspace.id !== workspaceId),
         { id: workspaceId, name: workspaceName }
@@ -1456,7 +1473,7 @@ function attachScheduleEventsListener() {
 }
 
 async function ensureWorkspaceForUser(user) {
-  if (isOwner || isSignUpMode || !user?.uid || !databaseSdkApi?.get) return;
+  if (isOwner || !user?.uid || !databaseSdkApi?.get) return;
   try {
     const workspaceRef = cloudRef(databaseInstance, `workspaces/${user.uid}`);
     const directoryRef = cloudRef(databaseInstance, `workspaceDirectory/${user.uid}`);

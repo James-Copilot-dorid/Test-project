@@ -20,3 +20,16 @@ test("food unit selector supports grams, pieces, and kilograms", () => {
   assert.match(app, /<option value="kg">kg<\/option>/);
   assert.match(app, /item\.unit === "kg"/);
 });
+
+test("signup reuses an existing email and initializes only the personal workspace", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /auth\/email-already-in-use/);
+  assert.doesNotMatch(app, /updates\[`workspaces\/\$\\{workspaceId\}`\] = \{ createdAt/);
+  assert.match(app, /updates\[`workspaces\/\$\{workspaceId\}\/feedingSchedule`\] = makeSchedules\(\)/);
+  assert.doesNotMatch(app, /feedingSchedule: makeSchedules\(\).*feedingSchedule/);
+});
+
+test("sub-admin workspace initialization does not depend on signup mode", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /if \(isOwner \|\| !user\?\.uid \|\| !databaseSdkApi\?\.get\) return/);
+});

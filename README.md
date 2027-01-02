@@ -16,6 +16,8 @@ Publishing the Realtime Database rules is required before sub-admin registration
 
 The main admin can delete a sub-admin project from the workspace selector using **Delete project**. This removes that workspace, its directory name, feeding schedule, and schedule notifications from Realtime Database. It does not delete the sub-admin's Firebase Authentication account; remove that separately from Firebase Authentication if account access must also be revoked.
 
+When **Create sub-admin account** is used with an existing Email/Password account, the app signs in to that account instead of creating a second account. It initializes a blank schedule only when the UID workspace is missing; an existing workspace keeps its current routines.
+
 The app supports light and dark themes. It follows the device theme until the user chooses a mode, then remembers that choice on the device.
 
 When the admin adds, edits, or deletes an animal routine, the schedule and a notification event are saved together in Realtime Database. Open web sessions receive the change in real time; the bell shows recent events and unread counts on that device. The app keeps the latest 50 events. These are in-app notifications and do not send push notifications when the site is closed.
