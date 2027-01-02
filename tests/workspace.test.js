@@ -29,9 +29,9 @@ test("signup reuses an existing email and initializes only the personal workspac
   assert.doesNotMatch(app, /feedingSchedule: makeSchedules\(\).*feedingSchedule/);
 });
 
-test("sub-admin workspace initialization does not depend on signup mode", () => {
+test("signup flow defers background workspace initialization", () => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  assert.match(app, /if \(isOwner \|\| !user\?\.uid \|\| !databaseSdkApi\?\.get\) return/);
+  assert.match(app, /if \(isOwner \|\| isSignUpMode \|\| !user\?\.uid \|\| !databaseSdkApi\?\.get\) return/);
 });
 
 test("missing directory resets a stale sub-admin workspace to blank", () => {
@@ -39,4 +39,11 @@ test("missing directory resets a stale sub-admin workspace to blank", () => {
   assert.match(app, /if \(!directory \|\| typeof directory !== "object"\)/);
   assert.match(app, /localStorage\.removeItem\(workspaceScheduleCacheKey\(user\.uid\)\)/);
   assert.match(app, /workspaces\/\$\{user\.uid\}\/feedingSchedule/);
+});
+
+test("schedule listeners wait for auth and workspace initialization", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /databaseReady && authStateResolved/);
+  assert.match(app, /if \(user && isSignUpMode\)[\s\S]*?return;/);
+  assert.doesNotMatch(app.slice(app.indexOf("async function connectFirebase")), /attachScheduleListener\(\);/);
 });

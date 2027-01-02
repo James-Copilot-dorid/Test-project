@@ -353,6 +353,8 @@ let schedules = cachedSchedules || makeSchedules();
 let hasCachedSchedule = Boolean(cachedSchedules);
 let currentUserId = null;
 let isOwner = false;
+let authStateResolved = false;
+let workspaceInitializationComplete = false;
 let isSignUpMode = false;
 let selectedMeal = "morning";
 let schedule = schedules[selectedMeal];
@@ -624,7 +626,8 @@ function setSelectedWorkspace(workspaceId) {
   hasLoadedNotifications = false;
   if (unsubscribeSchedule) unsubscribeSchedule();
   if (unsubscribeScheduleEvents) unsubscribeScheduleEvents();
-  if (databaseReady) {
+  if (databaseReady && authStateResolved &&
+      (!currentUserId || isOwner || workspaceInitializationComplete)) {
     setSyncMessage("syncLoading");
     attachScheduleListener();
     attachScheduleEventsListener();
@@ -1379,6 +1382,7 @@ $("loginForm").addEventListener("submit", async event => {
         { id: workspaceId, name: workspaceName }
       ];
       renderWorkspaceChoices();
+      workspaceInitializationComplete = true;
       setSelectedWorkspace(workspaceId);
       showToast(t("accountCreated"));
     } else {
@@ -1479,7 +1483,7 @@ function attachScheduleEventsListener() {
 }
 
 async function ensureWorkspaceForUser(user) {
-  if (isOwner || !user?.uid || !databaseSdkApi?.get) return;
+  if (isOwner || isSignUpMode || !user?.uid || !databaseSdkApi?.get) return;
   try {
     const workspaceRef = cloudRef(databaseInstance, `workspaces/${user.uid}`);
     const directoryRef = cloudRef(databaseInstance, `workspaceDirectory/${user.uid}`);
@@ -1589,32 +1593,62 @@ async function connectFirebase() {
       } catch (error) {
         console.error("Could not cache the feeding plan list:", error);
       }
-      if (!workspaceChoices.some(workspace => workspace.id === selectedWorkspaceId) &&
-          !(currentUserId && selectedWorkspaceId === currentUserId)) {
-        setSelectedWorkspace(LEGACY_WORKSPACE_ID);
-      }
       renderWorkspaceChoices();
-      if (currentUserId && !isOwner && selectedWorkspaceId !== currentUserId) {
-        setSelectedWorkspace(currentUserId);
+      if (authStateResolved && (!currentUserId || isOwner) &&
+          !workspaceChoices.some(workspace => workspace.id === selectedWorkspaceId)) {
+        setSelectedWorkspace(LEGACY_WORKSPACE_ID);
       }
     }, error => console.error("Could not read available feeding plans:", error));
     authSdk.onAuthStateChanged(auth, user => {
       currentUserId = user?.uid || null;
       isOwner = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
       isAdmin = Boolean(user);
+      authStateResolved = true;
+      if (user && isSignUpMode) {
+        workspaceInitializationComplete = false;
+        if (unsubscribeSchedule) unsubscribeSchedule();
+        if (unsubscribeScheduleEvents) unsubscribeScheduleEvents();
+        unsubscribeSchedule = null;
+        unsubscribeScheduleEvents = null;
+        updatePermissions();
+        return;
+      }
       if (user && !isOwner) {
+        workspaceInitializationComplete = false;
+        if (unsubscribeSchedule) unsubscribeSchedule();
+        if (unsubscribeScheduleEvents) unsubscribeScheduleEvents();
+        unsubscribeSchedule = null;
+        unsubscribeScheduleEvents = null;
+        selectedWorkspaceId = user.uid;
+        schedulePath = workspaceSchedulePath(user.uid);
+        scheduleEventsPath = workspaceEventsPath(user.uid);
+        schedules = makeSchedules();
+        schedule = schedules[selectedMeal];
+        lastSyncedSchedule = clone(schedules);
+        hasCachedSchedule = false;
         if (!workspaceChoices.some(workspace => workspace.id === user.uid)) {
           workspaceChoices.push({ id: user.uid, name: user.email?.split("@")[0] || t("workspace") });
         }
         renderWorkspaceChoices();
-        void ensureWorkspaceForUser(user).then(() => setSelectedWorkspace(user.uid));
+        setSyncMessage("syncLoading");
+        updatePermissions();
+        void ensureWorkspaceForUser(user).then(() => {
+          if (currentUserId !== user.uid) return;
+          workspaceInitializationComplete = true;
+          setSelectedWorkspace(user.uid);
+        });
+        return;
       }
+      workspaceInitializationComplete = true;
+      if (!workspaceChoices.some(workspace => workspace.id === selectedWorkspaceId)) {
+        selectedWorkspaceId = LEGACY_WORKSPACE_ID;
+      }
+      renderWorkspaceChoices();
+      setSelectedWorkspace(selectedWorkspaceId);
       updatePermissions();
       void copyMissingWeekdayRoutines();
     });
     renderWorkspaceChoices();
-    attachScheduleListener();
-    attachScheduleEventsListener();
   } catch (error) {
     console.error("Could not initialize Firebase:", error);
     setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
